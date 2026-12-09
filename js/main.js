@@ -746,7 +746,18 @@
   if (lb && lbImg) {
     function openLightbox(src, alt, caption) {
       lastFocus = document.activeElement;
+      // Reset any prior per-image cap, then clamp to the image's native size
+      // once loaded so small screenshots are never upscaled (which looks blurry).
+      lbImg.style.maxWidth = ""; lbImg.style.maxHeight = "";
       lbImg.src = src; lbImg.alt = alt || "";
+      function clampToNatural() {
+        if (lbImg.naturalWidth) {
+          lbImg.style.maxWidth = "min(92vw, " + lbImg.naturalWidth + "px)";
+          lbImg.style.maxHeight = "min(82vh, " + lbImg.naturalHeight + "px)";
+        }
+      }
+      if (lbImg.complete) clampToNatural();
+      else lbImg.addEventListener("load", clampToNatural, { once: true });
       lbCap.textContent = caption || alt || "";
       lb.hidden = false; lb.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
@@ -779,4 +790,12 @@
       if (e.key === "Escape" && !lb.hidden) closeLightbox();
     });
   }
+
+  /* ---- Keep screenshot previews crisp: never render an image wider than its
+     native pixel width (upscaling is what reads as blurry). Small screens then
+     stay sharp and simply center in the column. ---- */
+  Array.prototype.slice.call(document.querySelectorAll(".hifi img, .cs-figure__frame img")).forEach(function (img) {
+    function cap() { if (img.naturalWidth) img.style.maxWidth = img.naturalWidth + "px"; }
+    if (img.complete) cap(); else img.addEventListener("load", cap, { once: true });
+  });
 })();
