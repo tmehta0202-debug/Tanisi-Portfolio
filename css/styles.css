@@ -809,6 +809,27 @@ html { transition: background-color .25s ease; }
 }
 .cs-figure__cap strong { color: var(--navy); font-weight: 600; }
 
+/* Live embedded prototype (browser-chrome frame) */
+.cs-embed { margin: 10px 0 30px; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-1); }
+.cs-embed__bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--tint); border-bottom: 1px solid var(--line); }
+.cs-embed__dots { display: inline-flex; gap: 6px; }
+.cs-embed__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: block; }
+.cs-embed__dots i:nth-child(1) { background: #f4b8cf; }
+.cs-embed__dots i:nth-child(2) { background: #f3d9a0; }
+.cs-embed__dots i:nth-child(3) { background: #a9d6b5; }
+.cs-embed__label { font-size: .82rem; color: var(--ink-3); font-weight: 500; }
+.cs-embed__full { margin-left: auto; font-size: .82rem; font-weight: 600; color: var(--blue-deep); }
+.cs-embed__full:hover { text-decoration: underline; }
+.cs-embed__frame { position: relative; width: 100%; height: 640px; background: var(--bg); }
+.cs-embed__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+.cs-embed .cs-figure__cap { border-top: 1px solid var(--line); padding: 14px 20px; font-size: .9rem; line-height: 1.55; color: var(--ink-2); }
+@media (max-width: 720px) { .cs-embed__frame { height: 520px; } .cs-embed__label { display: none; } }
+
+/* "What I reconsidered" callout — the honest first-person beat */
+.cs-callout { margin: 6px 0 30px; border-left: 4px solid var(--green); background: var(--tint-green); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 22px 26px; }
+.cs-callout__label { font-family: var(--font-disp); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .74rem; color: var(--green-deep); margin-bottom: 10px; }
+.cs-callout__text { color: var(--ink); font-size: 1.02rem; line-height: 1.65; max-width: 68ch; }
+
 /* Feature / systems grid: titled cards for real features */
 .cs-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
