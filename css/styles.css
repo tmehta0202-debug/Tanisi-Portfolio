@@ -175,12 +175,12 @@ a { color: inherit; text-decoration: none; }
 .note--blue .note__arrow { color: var(--blue-deep); }
 
 /* figure + aside note laid out as a row so the note fills the side whitespace */
-.hifi-noted { display: flex; align-items: center; gap: 22px; margin: 44px auto 0; max-width: var(--gather-col); }
-.hifi-noted .hifi { margin: 0; flex: 1 1 auto; min-width: 0; }
-.note--aside { flex: 0 0 190px; align-self: flex-start; margin-top: 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; line-height: 1.2; transform: rotate(-2deg); }
+.hifi-noted { display: flex; align-items: center; gap: 28px; margin: 44px auto 0; max-width: 1140px; }
+.hifi-noted .hifi { margin: 0; flex: 0 1 var(--gather-col); min-width: 0; }
+.note--aside { flex: 0 0 200px; align-self: flex-start; margin-top: 48px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; line-height: 1.25; transform: rotate(-2deg); }
 .note--aside .note__arrow { align-self: flex-start; margin-left: 6px; }
-@media (max-width: 920px) {
-  .hifi-noted { flex-direction: column; align-items: stretch; }
+@media (max-width: 1040px) {
+  .hifi-noted { flex-direction: column; align-items: stretch; max-width: var(--gather-col); }
   .note--aside { flex: none; margin: 0 0 4px; transform: rotate(-1deg); }
 }
 
