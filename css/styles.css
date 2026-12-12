@@ -173,6 +173,21 @@ a { color: inherit; text-decoration: none; }
 .note--inline.note--right { transform: rotate(1deg); margin-left: auto; justify-content: flex-end; }
 .note--blue { color: var(--blue-deep); }
 .note--blue .note__arrow { color: var(--blue-deep); }
+
+/* margin note: sits in the empty whitespace to the right of the content column */
+.note-anchor { position: relative; }
+.note--margin {
+  position: absolute; top: 0; right: 0; width: 220px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  transform: rotate(-2deg); text-align: left; line-height: 1.2;
+}
+.note--margin.note--right { transform: rotate(2deg); }
+.note--margin .note__arrow { align-self: flex-end; margin-right: 24px; }
+/* below ~1100px there isn't room in the margin, so flow inline instead */
+@media (max-width: 1100px) {
+  .note--margin { position: static; width: auto; transform: rotate(-1deg); margin: 4px 0 14px; flex-direction: row; align-items: flex-start; gap: 8px; }
+  .note--margin .note__arrow { align-self: flex-start; margin-right: 0; }
+}
 /* hero note floats above-left of the photo with clear separation, arrow curving in */
 .note--hero { position: absolute; top: -58px; left: -34px; transform: rotate(-6deg); z-index: 4; white-space: nowrap; color: var(--blue-deep); font-size: 1.7rem; gap: 10px; align-items: center; }
 .note--hero .note__arrow { color: var(--blue-deep); align-self: flex-start; margin-top: -2px; }
