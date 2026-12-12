@@ -393,7 +393,7 @@
     var ctx = canvas.getContext("2d");
     var hero = canvas.closest(".hero");
     var particles = [];
-    var colors = ["rgba(26,115,232,0.14)", "rgba(26,160,106,0.13)", "rgba(74,148,236,0.12)"];
+    var colors = ["rgba(244,180,206,0.26)", "rgba(139,187,232,0.22)", "rgba(155,211,174,0.20)"];
     var running = true;
 
     function size() {
