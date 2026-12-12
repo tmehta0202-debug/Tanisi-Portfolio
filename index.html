@@ -18,14 +18,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='1' stop-color='%231aa06a'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f4b8cf'/><stop offset='1' stop-color='%239cc4ee'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Subtle cursor-following glow (decorative; toggled on by JS, disabled for reduced motion / touch) -->
-  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
-
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -36,13 +34,17 @@
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
-        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#work" class="nav__link">Work</a>
         <a href="about.html" class="nav__link">About</a>
         <a href="#skills" class="nav__link">Skills</a>
-        <a href="#experience" class="nav__link">Experience</a>
         <a href="projects.html" class="nav__link">All Projects</a>
+        <a href="resume.pdf" class="nav__link" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
       </nav>
+
+      <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+        <span class="nav__theme-icon" aria-hidden="true"></span>
+      </button>
 
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -52,43 +54,43 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO / LANDING ============ -->
+    <!-- ============ 1. HERO / LANDING ("The Index") ============ -->
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true">
-        <span class="blob blob--1"></span>
-        <span class="blob blob--2"></span>
-        <span class="blob blob--3"></span>
-        <canvas class="hero__particles" id="heroParticles"></canvas>
+        <span class="aurora aurora--1"></span>
+        <span class="aurora aurora--2"></span>
       </div>
 
       <div class="hero__inner">
         <div class="hero__text reveal">
-          <p class="hero__eyebrow">Computational Media · Georgia Tech</p>
+          <p class="hero__eyebrow">Tanisi Mehta — Atlanta, GA</p>
           <h1 class="hero__title" id="heroTitle">
-            <span class="magnetic-line" data-magnetic>Hey, I'm <span class="grad">Tanisi</span>!</span>
+            I design the thing <span class="grad">and</span> build it.
           </h1>
-          <p class="hero__typeline">I like working where <span class="type" aria-live="polite"><span class="type__text" id="typeText">design meets technology.</span><span class="type__caret" aria-hidden="true"></span></span></p>
+          <p class="hero__typeline">Right now that looks like <span class="type" aria-live="polite"><span class="type__text" id="typeText">an ER triage tool.</span><span class="type__caret" aria-hidden="true"></span></span></p>
           <p class="hero__lede">
-            I'm studying Computational Media at Georgia Tech. I like figuring out how things can work
-            better and turning those ideas into something real.
+            I'm a Computational Media student at Georgia Tech — the degree that sits between CS and
+            design. I'd rather ship a rough thing that works than mock a perfect thing that doesn't.
           </p>
           <div class="hero__cta">
-            <a href="#projects" class="btn btn--primary">See my projects</a>
-            <a href="about.html" class="btn btn--ghost">Learn more about me</a>
+            <a href="#work" class="btn btn--primary">See the work</a>
+            <a href="resume.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Résumé ↗</a>
           </div>
         </div>
 
-        <div class="hero__portrait reveal">
-          <div class="portrait">
-            <img src="images/tanisi.jpg" alt="Portrait of Tanisi Mehta"
-                 onerror="this.style.display='none';this.parentElement.classList.add('portrait--empty')" />
-            <span class="portrait__mono" aria-hidden="true">TM</span>
-          </div>
-          <div class="portrait__badge"><span class="dot">●</span> Open to internships</div>
-        </div>
+        <aside class="hero__now reveal" aria-label="Currently">
+          <p class="hero__now-label">Currently</p>
+          <ul class="hero__now-list">
+            <li><span>Studying</span> Computational Media @ Georgia Tech</li>
+            <li><span>Building</span> a 2D game in GameMaker, solo</li>
+            <li><span>Designing</span> UI for a 100-person game team</li>
+            <li><span>Open to</span> design + engineering internships</li>
+          </ul>
+          <div class="hero__now-badge"><span class="dot">●</span> Available for Summer 2027</div>
+        </aside>
       </div>
 
-      <a href="#projects" class="hero__scroll" aria-label="Scroll to projects">
+      <a href="#work" class="hero__scroll" aria-label="Scroll to work">
         <span></span>
       </a>
     </section>
