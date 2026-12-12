@@ -36,8 +36,8 @@
   --grad-cta:  linear-gradient(135deg, #10324f 0%, #1558b0 60%, #1a73e8 100%);
   --grad-deep: linear-gradient(135deg, #10324f 0%, #1558b0 60%, #1a73e8 100%);
 
-  --font-ui:   "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-disp: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-ui:   "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-disp: "Space Grotesk", "Inter", system-ui, sans-serif;
 
   --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-pill: 999px;
   --shadow-1: 0 1px 3px rgba(15,37,64,.05), 0 8px 24px rgba(15,37,64,.07);
@@ -110,23 +110,19 @@ a { color: inherit; text-decoration: none; }
 }
 .nav.is-scrolled { border-color: var(--line); box-shadow: 0 4px 18px rgba(15,37,64,.06); }
 .nav__inner { max-width: var(--maxw); margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; }
-.nav__brand { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.15rem; }
+.nav__brand { display: flex; align-items: center; gap: 10px; }
 .nav__mark {
-  width: 36px; height: 36px; border-radius: 10px; background: var(--grad);
+  width: 34px; height: 34px; border-radius: 10px; background: var(--grad);
   color: #fff; display: grid; place-items: center; font-family: var(--font-disp);
-  font-weight: 700; font-size: 19px; box-shadow: var(--shadow-1);
+  font-weight: 700; font-size: 15px; letter-spacing: .5px; box-shadow: var(--shadow-1);
+  transition: transform .2s ease;
+}
+.nav__brand:hover .nav__mark { transform: rotate(-6deg); }
+.nav__name {
+  font-family: var(--font-disp); font-weight: 600; font-size: 1.08rem; letter-spacing: -.01em;
+  color: var(--ink);
 }
 .nav__dot { color: var(--green); }
-
-/* Handwritten signature logo */
-.nav__brand--sig { gap: 7px; }
-.nav__squiggle { color: var(--pink-deep); flex-shrink: 0; margin-top: 4px; }
-.nav__sig {
-  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.95rem; line-height: 1;
-  color: var(--ink); letter-spacing: .5px;
-}
-.nav__brand--sig:hover .nav__sig { color: var(--pink-deep); }
-.nav__brand--sig:hover .nav__squiggle { color: var(--blue-deep); }
 .nav__links { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 .nav__link {
   font-weight: 500; font-size: .95rem; color: var(--ink-2);
@@ -156,7 +152,7 @@ a { color: inherit; text-decoration: none; }
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center;
 }
 .hero__eyebrow { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: var(--blue-deep); margin-bottom: 18px; }
-.hero__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(2.2rem, 5.2vw, 3.7rem); line-height: 1.1; letter-spacing: -.01em; margin-bottom: 22px; }
+.hero__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(2.2rem, 5.2vw, 3.7rem); line-height: 1.1; letter-spacing: -.02em; margin-bottom: 22px; }
 .hero__lede { font-size: 1.1rem; color: var(--ink-2); max-width: 560px; margin-bottom: 30px; }
 .hero__lede strong { color: var(--ink); font-weight: 600; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 42px; }
@@ -171,6 +167,16 @@ a { color: inherit; text-decoration: none; }
   color: var(--green-deep); display: inline-flex; align-items: flex-start; gap: 6px;
 }
 .note__arrow { color: var(--green-deep); flex-shrink: 0; }
+/* inline note: flows in the document so it can never clip */
+.note--inline { display: inline-flex; transform: rotate(-1.5deg); margin: 2px 0 10px; }
+.note--inline.note--right { transform: rotate(1.5deg); }
+.note--blue { color: var(--blue-deep); }
+.note--blue .note__arrow { color: var(--blue-deep); }
+/* hero note sits to the upper-left of the photo, fully inside the hero bounds */
+.note--hero { position: absolute; top: -8px; left: -118px; transform: rotate(-8deg); z-index: 4; white-space: nowrap; color: var(--blue-deep); }
+.note--hero .note__arrow { transform: rotate(-4deg); margin-top: 4px; color: var(--blue-deep); }
+@media (max-width: 1080px) { .note--hero { left: -70px; font-size: 1.3rem; } }
+@media (max-width: 940px) { .note--hero { display: none; } }
 
 .hero__portrait { position: relative; justify-self: center; }
 .portrait {
@@ -197,7 +203,7 @@ a { color: inherit; text-decoration: none; }
 .section--pink { background: var(--tint-green); }
 .section__kicker { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--green-deep); margin-bottom: 14px; }
 .section__kicker--light { color: #8fe3c2; }
-.section__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.14; letter-spacing: -.01em; margin-bottom: 20px; max-width: 20ch; }
+.section__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.14; letter-spacing: -.02em; margin-bottom: 20px; max-width: 20ch; }
 .section__title--light { color: #fff; }
 .section__intro { font-size: 1.06rem; color: var(--ink-2); max-width: 62ch; margin-bottom: 42px; }
 
@@ -508,7 +514,7 @@ a { color: inherit; text-decoration: none; }
    ============================================================ */
 
 /* ---- Sleeker display typography & hierarchy ---- */
-.hero__title { font-weight: 600; letter-spacing: -.01em; line-height: 1.08; margin-bottom: 12px; }
+.hero__title { font-weight: 700; letter-spacing: -.03em; line-height: 1.06; margin-bottom: 12px; }
 .section__title { letter-spacing: -.025em; }
 .section__kicker { position: relative; padding-left: 30px; }
 .section__kicker::before {
@@ -822,17 +828,19 @@ a { color: inherit; text-decoration: none; }
 .cs-embed__frame { position: relative; width: 100%; height: 640px; background: var(--bg); }
 .cs-embed__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .cs-embed .cs-figure__cap { border-top: 1px solid var(--line); padding: 14px 20px; font-size: .9rem; line-height: 1.55; color: var(--ink-2); }
-.note--embed { position: absolute; top: -34px; right: 24px; transform: rotate(4deg); z-index: 3; }
-.note--embed .note__arrow { margin-top: 2px; }
-@media (max-width: 720px) { .cs-embed__frame { height: 520px; } .cs-embed__label { display: none; } .note--embed { right: 8px; font-size: 1.3rem; } }
+.cs-embed-wrap { padding-top: 44px; }
+.note--embed { position: absolute; top: 2px; right: 30px; transform: rotate(3deg); z-index: 3; color: var(--blue-deep); }
+.note--embed .note__arrow { margin-top: 2px; color: var(--blue-deep); }
+@media (max-width: 720px) { .cs-embed__frame { height: 520px; } .cs-embed__label { display: none; } .note--embed { right: 10px; font-size: 1.3rem; } }
 
 /* "What I reconsidered" callout + handwritten note */
-.cs-callout { position: relative; margin: 30px 0; border-left: 4px solid var(--green); background: var(--tint-green); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 24px 28px; }
+.cs-callout { position: relative; margin: 46px 0 30px; border-left: 4px solid var(--green); background: var(--tint-green); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 26px 28px 24px; }
 .cs-callout__label { font-family: var(--font-disp); font-weight: 600; font-size: 1.05rem; color: var(--green-deep); margin-bottom: 10px; }
 .cs-callout__text { color: var(--ink); font-size: 1.04rem; line-height: 1.7; max-width: 70ch; }
-.note--callout { position: absolute; top: -30px; left: 20px; transform: rotate(-4deg); z-index: 3; background: var(--surface); padding: 0 8px; }
-.note--callout .note__arrow { margin-top: 4px; }
-@media (max-width: 720px) { .note--callout { font-size: 1.25rem; left: 8px; } }
+/* note sits above the band, no white chip, fully in view */
+.note--callout { position: absolute; top: -34px; left: 18px; transform: rotate(-3deg); z-index: 3; color: var(--green-deep); }
+.note--callout .note__arrow { margin-top: 6px; }
+@media (max-width: 720px) { .note--callout { font-size: 1.25rem; left: 10px; top: -30px; } }
 
 /* Feature / systems grid: titled cards for real features */
 .cs-grid {
