@@ -17,7 +17,7 @@
 
   <header class="detail-hero">
     <div class="wrap">
-      <a class="detail-hero__back" href="../index.html#work">← Back to portfolio</a>
+      <a class="detail-hero__back" href="../index.html#projects">← Back to portfolio</a>
       <span class="detail-hero__tag">★ Featured · Healthcare UX</span>
       <h1 class="detail-hero__title">ER FastTrack</h1>
       <p class="detail-hero__meta">Emergency-room triage support · Web app · September 2026</p>
@@ -44,26 +44,17 @@
       </div>
 
       <p class="detail__actions">
-        <a class="btn btn--primary" href="../prototypes/er-fasttrack/index-v2.html" target="_blank" rel="noopener">Open the live prototype ↗</a>
-        <a class="btn btn--ghost" href="https://github.com/tmehta0202-debug/er-fasttrack" target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn btn--primary" href="https://github.com/tmehta0202-debug/er-fasttrack" target="_blank" rel="noopener">View on GitHub ↗</a>
       </p>
 
-      <!-- Live embedded prototype -->
-      <figure class="cs-embed">
-        <div class="cs-embed__bar">
-          <span class="cs-embed__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="cs-embed__label">Live prototype · fictional patient data</span>
-          <a class="cs-embed__full" href="../prototypes/er-fasttrack/index-v2.html" target="_blank" rel="noopener">Open fullscreen ↗</a>
-        </div>
-        <div class="cs-embed__frame">
-          <iframe src="../prototypes/er-fasttrack/index-v2.html" title="ER FastTrack interactive prototype" loading="lazy"></iframe>
-        </div>
-        <figcaption class="cs-figure__cap"><strong>Try it.</strong> Switch between Patient, Clinician, and Case study with the toggle in the top-right. Pick "Trouble breathing" in the patient flow to see a non-diagnostic flag appear — with its reasons, and no priority assigned. It's a tool, so it's roomy; the fullscreen link is easier on a phone.</figcaption>
+      <figure class="cs-figure cs-figure--plain">
+        <div class="cs-figure__frame"><img src="../images/ER-ss.png" alt="Screenshot of the ER FastTrack triage-support prototype interface" /></div>
+        <figcaption class="cs-figure__cap"><strong>The prototype.</strong> ER FastTrack running as a single-page web app with separate patient and clinician views.</figcaption>
       </figure>
 
       <section class="cs-section">
         <p class="cs-section__kicker">The problem</p>
-        <h2 class="cs-section__title">Help, without overstepping</h2>
+        <h2 class="cs-section__title">Better information, without overstepping</h2>
         <p class="cs-prose">
           Emergency rooms lose time to repeated information gathering, and patients are not good
           judges of their own urgency. The research I read put it at roughly
@@ -77,18 +68,6 @@
           <div class="cs-stat"><div class="cs-stat__num cs-stat__num--green">0</div><div class="cs-stat__lbl">diagnoses made by the software, by design</div></div>
         </div>
       </section>
-
-      <aside class="cs-callout">
-        <p class="cs-callout__label">What I reconsidered</p>
-        <p class="cs-callout__text">
-          At first I was looking for ways the interface could help decide how urgently someone needed
-          attention. Partway in, I realized that crosses into clinical decision-making — which wasn't
-          the point of the project, and isn't software's call to make. So I moved the focus to helping
-          patients communicate their symptoms clearly and leaving urgency to the medical staff. It
-          flipped how I worked: instead of trying to make the software smarter, I worked on making the
-          information more useful to the people actually making the decisions.
-        </p>
-      </aside>
 
       <section class="cs-section">
         <p class="cs-section__kicker">The model</p>
