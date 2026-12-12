@@ -139,7 +139,8 @@ a { color: inherit; text-decoration: none; }
 .nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
 
 /* ---------------- Hero ---------------- */
-.hero { position: relative; overflow: hidden; padding: 80px 0 96px; }
+.hero { position: relative; overflow: visible; padding: 80px 0 96px; }
+.hero__bg { overflow: hidden; }
 .hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .blob { position: absolute; border-radius: 50%; filter: blur(64px); opacity: .55; }
 .blob--1 { width: 440px; height: 440px; background: #bcdcff; top: -130px; right: -90px; animation: float 15s ease-in-out infinite; }
@@ -167,15 +168,14 @@ a { color: inherit; text-decoration: none; }
   color: var(--green-deep); display: inline-flex; align-items: flex-start; gap: 6px;
 }
 .note__arrow { color: var(--green-deep); flex-shrink: 0; }
-/* inline note: flows in the document so it can never clip */
-.note--inline { display: inline-flex; transform: rotate(-1.5deg); margin: 2px 0 10px; }
-.note--inline.note--right { transform: rotate(1.5deg); }
+/* inline note: flows in the document so it can never clip or overflow */
+.note--inline { display: flex; align-items: flex-start; gap: 8px; transform: rotate(-1deg); margin: 4px 0 14px; max-width: 46ch; }
+.note--inline.note--right { transform: rotate(1deg); margin-left: auto; justify-content: flex-end; }
 .note--blue { color: var(--blue-deep); }
 .note--blue .note__arrow { color: var(--blue-deep); }
-/* hero note sits to the upper-left of the photo, fully inside the hero bounds */
-.note--hero { position: absolute; top: -8px; left: -118px; transform: rotate(-8deg); z-index: 4; white-space: nowrap; color: var(--blue-deep); }
-.note--hero .note__arrow { transform: rotate(-4deg); margin-top: 4px; color: var(--blue-deep); }
-@media (max-width: 1080px) { .note--hero { left: -70px; font-size: 1.3rem; } }
+/* hero note sits just above the photo's top-left, pointing down at it */
+.note--hero { position: absolute; top: -38px; left: 4px; transform: rotate(-7deg); z-index: 4; white-space: nowrap; color: var(--blue-deep); }
+.note--hero .note__arrow { transform: rotate(40deg); margin-top: 6px; color: var(--blue-deep); }
 @media (max-width: 940px) { .note--hero { display: none; } }
 
 .hero__portrait { position: relative; justify-self: center; }
@@ -828,19 +828,13 @@ a { color: inherit; text-decoration: none; }
 .cs-embed__frame { position: relative; width: 100%; height: 640px; background: var(--bg); }
 .cs-embed__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 .cs-embed .cs-figure__cap { border-top: 1px solid var(--line); padding: 14px 20px; font-size: .9rem; line-height: 1.55; color: var(--ink-2); }
-.cs-embed-wrap { padding-top: 44px; }
-.note--embed { position: absolute; top: 2px; right: 30px; transform: rotate(3deg); z-index: 3; color: var(--blue-deep); }
-.note--embed .note__arrow { margin-top: 2px; color: var(--blue-deep); }
-@media (max-width: 720px) { .cs-embed__frame { height: 520px; } .cs-embed__label { display: none; } .note--embed { right: 10px; font-size: 1.3rem; } }
+.cs-embed-wrap { margin: 6px 0 30px; }
+@media (max-width: 720px) { .cs-embed__frame { height: 520px; } .cs-embed__label { display: none; } }
 
-/* "What I reconsidered" callout + handwritten note */
-.cs-callout { position: relative; margin: 46px 0 30px; border-left: 4px solid var(--green); background: var(--tint-green); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 26px 28px 24px; }
+/* "What I reconsidered" callout */
+.cs-callout { position: relative; margin: 8px 0 30px; border-left: 4px solid var(--green); background: var(--tint-green); border-radius: 0 var(--r-md) var(--r-md) 0; padding: 26px 28px 24px; }
 .cs-callout__label { font-family: var(--font-disp); font-weight: 600; font-size: 1.05rem; color: var(--green-deep); margin-bottom: 10px; }
 .cs-callout__text { color: var(--ink); font-size: 1.04rem; line-height: 1.7; max-width: 70ch; }
-/* note sits above the band, no white chip, fully in view */
-.note--callout { position: absolute; top: -34px; left: 18px; transform: rotate(-3deg); z-index: 3; color: var(--green-deep); }
-.note--callout .note__arrow { margin-top: 6px; }
-@media (max-width: 720px) { .note--callout { font-size: 1.25rem; left: 10px; top: -30px; } }
 
 /* Feature / systems grid: titled cards for real features */
 .cs-grid {
