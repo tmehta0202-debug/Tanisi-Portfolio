@@ -15,7 +15,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='1' stop-color='%231aa06a'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
@@ -29,11 +29,9 @@
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a href="#hero" class="nav__brand nav__brand--sig" aria-label="Tanisi Mehta, home">
-        <svg class="nav__squiggle" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true" fill="none">
-          <path d="M2 16 C 6 4, 10 4, 11 14 C 12 20, 15 6, 18 7 C 21 8, 20 15, 24 11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="nav__sig">Tanisi</span>
+      <a href="#hero" class="nav__brand" aria-label="Tanisi Mehta, home">
+        <span class="nav__mark" aria-hidden="true">tm</span>
+        <span class="nav__name">Tanisi Mehta</span>
       </a>
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
@@ -42,7 +40,7 @@
         <a href="about.html" class="nav__link">About</a>
         <a href="#skills" class="nav__link">Skills</a>
         <a href="projects.html" class="nav__link">All Projects</a>
-        <a href="resume.html" class="nav__link">Résumé</a>
+        <a href="resume.pdf" class="nav__link" target="_blank" rel="noopener">Résumé</a>
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
       </nav>
 
@@ -77,11 +75,14 @@
           </p>
           <div class="hero__cta">
             <a href="#projects" class="btn btn--primary">See my projects</a>
-            <a href="resume.html" class="btn btn--ghost">My résumé</a>
+            <a href="resume.pdf" class="btn btn--ghost" target="_blank" rel="noopener">My résumé</a>
           </div>
         </div>
 
         <div class="hero__portrait reveal">
+          <span class="note note--hero">that's me!
+            <svg class="note__arrow" width="44" height="30" viewBox="0 0 44 30" fill="none" aria-hidden="true"><path d="M3 10 C 18 2, 32 6, 40 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M33 20 L 41 24 L 39 15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
           <div class="portrait">
             <img src="images/tanisi.jpg" alt="Portrait of Tanisi Mehta"
                  onerror="this.style.display='none';this.parentElement.classList.add('portrait--empty')" />
