@@ -18,14 +18,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='1' stop-color='%231aa06a'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f4b8cf'/><stop offset='1' stop-color='%239cc4ee'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Subtle cursor-following glow (decorative; toggled on by JS, disabled for reduced motion / touch) -->
-  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
-
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -36,13 +34,17 @@
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
-        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#work" class="nav__link">Work</a>
         <a href="about.html" class="nav__link">About</a>
         <a href="#skills" class="nav__link">Skills</a>
-        <a href="#experience" class="nav__link">Experience</a>
         <a href="projects.html" class="nav__link">All Projects</a>
+        <a href="resume.pdf" class="nav__link" target="_blank" rel="noopener">Résumé ↗</a>
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
       </nav>
+
+      <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+        <span class="nav__theme-icon" aria-hidden="true"></span>
+      </button>
 
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -52,104 +54,107 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO / LANDING ============ -->
+    <!-- ============ 1. HERO / LANDING ("The Index") ============ -->
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true">
-        <span class="blob blob--1"></span>
-        <span class="blob blob--2"></span>
-        <span class="blob blob--3"></span>
-        <canvas class="hero__particles" id="heroParticles"></canvas>
+        <span class="aurora aurora--1"></span>
+        <span class="aurora aurora--2"></span>
       </div>
 
       <div class="hero__inner">
         <div class="hero__text reveal">
-          <p class="hero__eyebrow">Computational Media · Georgia Tech</p>
+          <p class="hero__eyebrow">Tanisi Mehta — Atlanta, GA</p>
           <h1 class="hero__title" id="heroTitle">
-            <span class="magnetic-line" data-magnetic>Hey, I'm <span class="grad">Tanisi</span>!</span>
+            I design the thing <span class="grad">and</span> build it.
           </h1>
-          <p class="hero__typeline">I like working where <span class="type" aria-live="polite"><span class="type__text" id="typeText">design meets technology.</span><span class="type__caret" aria-hidden="true"></span></span></p>
+          <p class="hero__typeline">Right now that looks like <span class="type" aria-live="polite"><span class="type__text" id="typeText">an ER triage tool.</span><span class="type__caret" aria-hidden="true"></span></span></p>
           <p class="hero__lede">
-            I'm studying Computational Media at Georgia Tech. I like figuring out how things can work
-            better and turning those ideas into something real.
+            I'm a Computational Media student at Georgia Tech — the degree that sits between CS and
+            design. I'd rather ship a rough thing that works than mock a perfect thing that doesn't.
           </p>
           <div class="hero__cta">
-            <a href="#projects" class="btn btn--primary">See my projects</a>
-            <a href="about.html" class="btn btn--ghost">Learn more about me</a>
+            <a href="#work" class="btn btn--primary">See the work</a>
+            <a href="resume.pdf" class="btn btn--ghost" target="_blank" rel="noopener">Résumé ↗</a>
           </div>
         </div>
 
-        <div class="hero__portrait reveal">
-          <div class="portrait">
-            <img src="images/tanisi.jpg" alt="Portrait of Tanisi Mehta"
-                 onerror="this.style.display='none';this.parentElement.classList.add('portrait--empty')" />
-            <span class="portrait__mono" aria-hidden="true">TM</span>
-          </div>
-          <div class="portrait__badge"><span class="dot">●</span> Open to internships</div>
-        </div>
+        <aside class="hero__now reveal" aria-label="Currently">
+          <p class="hero__now-label">Currently</p>
+          <ul class="hero__now-list">
+            <li><span>Studying</span> Computational Media @ Georgia Tech</li>
+            <li><span>Building</span> a 2D game in GameMaker, solo</li>
+            <li><span>Designing</span> UI for a 100-person game team</li>
+            <li><span>Open to</span> design + engineering internships</li>
+          </ul>
+          <div class="hero__now-badge"><span class="dot">●</span> Available for Summer 2027</div>
+        </aside>
       </div>
 
-      <a href="#projects" class="hero__scroll" aria-label="Scroll to projects">
+      <a href="#work" class="hero__scroll" aria-label="Scroll to work">
         <span></span>
       </a>
     </section>
 
     <!-- ============ 2. FEATURED PROJECTS ============ -->
-    <section class="section section-reveal" id="projects">
+    <section class="section section-reveal" id="work">
       <div class="wrap">
-        <p class="section__kicker reveal">01 / Featured Projects</p>
-        <h2 class="section__title reveal">Work I'm proud of right now.</h2>
+        <p class="section__kicker reveal">01 / Selected work</p>
+        <h2 class="section__title reveal">Three I'd talk your ear off about.</h2>
         <p class="section__intro reveal">
-          Three projects that show how I think across research, design, and build. Open any one to
-          read the full story.
+          Each one changed my mind about something partway through. That's usually the part worth
+          reading.
         </p>
 
-        <div class="tiles tiles--featured">
+        <div class="tiles tiles--editorial">
 
-          <!-- Gather -->
-          <article class="tile reveal">
-            <div class="tile__media tile__media--contain">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <img src="images/Gather-Icon-2.png" alt="Gather project icon" loading="lazy" />
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">Gather</h3>
-              <p class="tile__meta">Visual reference discovery · Figma concept · September - November 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/gather.html">Read more →</a>
+          <!-- ER FastTrack (large, flagship) -->
+          <article class="tile tile--lead reveal">
+            <a class="tile__link" href="projects/er-fasttrack.html" aria-label="ER FastTrack case study">
+              <div class="tile__media">
+                <span class="tile__tag tile__tag--star">Try it live</span>
+                <img src="images/ER-ss.png" alt="ER FastTrack triage-support prototype, patient and clinician views" loading="lazy" />
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">ER FastTrack</h3>
+                <p class="tile__meta">Healthcare UX · solo build · 2026</p>
+                <p class="tile__note">I started by trying to make the interface judge how urgent a patient was. Then I realized that's the nurse's job, not the software's. So it only helps patients say what's wrong — clearly.</p>
+                <span class="tile__btn">Open the live prototype →</span>
+              </div>
+            </a>
           </article>
 
-          <!-- Ignition Portal -->
+          <!-- Gather (small) -->
           <article class="tile reveal">
-            <div class="tile__media">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <video muted playsinline preload="metadata" aria-label="Ignition Portal onboarding demo preview">
-                <source src="images/Website-Demo.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">Ignition Portal</h3>
-              <p class="tile__meta">Team hackathon project · July 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/gt-ignite.html">Read more →</a>
+            <a class="tile__link" href="projects/gather.html" aria-label="Gather case study">
+              <div class="tile__media tile__media--contain">
+                <span class="tile__tag">Design · with Julia Hou</span>
+                <img src="images/Gather-Icon-2.png" alt="Gather project icon" loading="lazy" />
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">Gather</h3>
+                <p class="tile__meta">AI visual reference discovery · Figma</p>
+                <p class="tile__note">A wall of filters felt like homework. Moving to hi-fi, we let the AI read a plain prompt instead.</p>
+                <span class="tile__btn">Read more →</span>
+              </div>
+            </a>
           </article>
 
-          <!-- ER FastTrack -->
+          <!-- Ignition Portal (small) -->
           <article class="tile reveal">
-            <div class="tile__media">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <img src="images/ER-ss.png" alt="Screenshot of the ER FastTrack triage-support prototype" loading="lazy" />
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">ER FastTrack</h3>
-              <p class="tile__meta">Web app · Healthcare UX · Sept 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/er-fasttrack.html">Read more →</a>
+            <a class="tile__link" href="projects/gt-ignite.html" aria-label="Ignition Portal case study">
+              <div class="tile__media">
+                <span class="tile__tag">Hackathon · team of 3</span>
+                <video muted playsinline preload="metadata" aria-label="Ignition Portal onboarding demo preview">
+                  <source src="images/Website-Demo.mp4" type="video/mp4" />
+                </video>
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">Ignition Portal</h3>
+                <p class="tile__meta">Student onboarding · July 2026</p>
+                <p class="tile__note">I assumed I knew what new students needed. A 44-person survey corrected me fast.</p>
+                <span class="tile__btn">Read more →</span>
+              </div>
+            </a>
           </article>
 
         </div>
@@ -160,272 +165,37 @@
       </div>
     </section>
 
-    <!-- ============ 2. CASE STUDY: FROM USER INSIGHT TO PRODUCT DECISION ============ -->
-    <section class="section section-reveal" id="casestudy">
+    <!-- ============ 2. HOW I WORK (static process strip) ============ -->
+    <section class="section section-reveal" id="process">
       <div class="wrap">
-        <p class="section__kicker reveal">02 / Product Thinking</p>
-        <h2 class="section__title reveal">From User Insight to Product Decision</h2>
+        <p class="section__kicker reveal">02 / How I work</p>
+        <h2 class="section__title reveal">Figure out the real problem. Then build against it.</h2>
         <p class="section__intro reveal">
-          A short walkthrough of how I move from research to a product call. Follow the four stages,
-          or jump to the one you care about.
+          Not a rigid process — just the order things tend to go when I'm doing my best work.
         </p>
 
-        <div class="cs2 reveal" id="caseStudy">
-          <!-- Horizontal journey route nav on top; stage content below -->
-          <div class="cs2__layout">
-
-            <!-- ===== JOURNEY ROUTE NAV (horizontal) ===== -->
-            <nav class="cs2map" aria-label="How I Work stages" id="cs2Map">
-              <p class="cs2map__label">The route</p>
-              <div class="cs2map__scroll">
-                <div class="cs2map__inner">
-                  <svg class="cs2map__svg" viewBox="0 0 880 72" preserveAspectRatio="none" aria-hidden="true">
-                    <path id="cs2Route" class="cs2map__road" pathLength="100" d="M70 36 C 170 12, 250 60, 340 36 S 500 12, 580 36 S 730 60, 810 36" />
-                    <path id="cs2RouteProgress" class="cs2map__road-progress" pathLength="100" d="M70 36 C 170 12, 250 60, 340 36 S 500 12, 580 36 S 730 60, 810 36" />
-                    <circle id="cs2Marker" class="cs2map__marker" cx="70" cy="36" r="8" />
-                    <circle id="cs2MarkerPulse" class="cs2map__marker-pulse" cx="70" cy="36" r="8" />
-                  </svg>
-
-                  <ol class="cs2map__pins">
-                    <li>
-                      <button class="cs2map__pin is-active" role="tab" aria-selected="true" aria-controls="cs2-panel-understand" id="cs2-tab-understand" data-stage="0" style="left:8%">
-                        <span class="cs2map__pinmark" aria-hidden="true"></span>
-                        <span class="cs2map__pintext"><span class="cs2map__pinnum">01</span><span class="cs2map__pinname">Understand</span></span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="cs2map__pin" role="tab" aria-selected="false" aria-controls="cs2-panel-design" id="cs2-tab-design" data-stage="1" style="left:38.6%">
-                        <span class="cs2map__pinmark" aria-hidden="true"></span>
-                        <span class="cs2map__pintext"><span class="cs2map__pinnum">02</span><span class="cs2map__pinname">Design</span></span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="cs2map__pin" role="tab" aria-selected="false" aria-controls="cs2-panel-build" id="cs2-tab-build" data-stage="2" style="left:65.9%">
-                        <span class="cs2map__pinmark" aria-hidden="true"></span>
-                        <span class="cs2map__pintext"><span class="cs2map__pinnum">03</span><span class="cs2map__pinname">Build</span></span>
-                      </button>
-                    </li>
-                    <li>
-                      <button class="cs2map__pin" role="tab" aria-selected="false" aria-controls="cs2-panel-improve" id="cs2-tab-improve" data-stage="3" style="left:92%">
-                        <span class="cs2map__pinmark" aria-hidden="true"></span>
-                        <span class="cs2map__pintext"><span class="cs2map__pinnum">04</span><span class="cs2map__pinname">Improve</span></span>
-                      </button>
-                    </li>
-                  </ol>
-                </div>
-              </div>
-              <p class="cs2map__hint" id="cs2Hint">Tap a destination to open its stage &darr;</p>
-            </nav>
-
-            <!-- ===== STAGE CONTENT ===== -->
-            <div class="cs2__content">
-              <button class="cs2__collapse" id="cs2Collapse" aria-label="Collapse stage and return to the route">&times; Close</button>
-              <div class="cs2__panels">
-
-            <!-- 1. UNDERSTAND -->
-            <div class="cs2__panel is-active" role="tabpanel" id="cs2-panel-understand" aria-labelledby="cs2-tab-understand">
-              <p class="cs2__lead">Before designing anything, I pin down the real problem and who it's for. Choose a project, then walk its progression.</p>
-
-              <div class="cs2u" data-cs2u>
-                <div class="cs2u__switch" role="tablist" aria-label="Choose a project">
-                  <button class="cs2u__pick is-active" role="tab" aria-selected="true" data-cs2u-pick="er">ER FastTrack</button>
-                  <button class="cs2u__pick" role="tab" aria-selected="false" data-cs2u-pick="gather">Gather</button>
-                </div>
-
-                <div class="cs2u__project" data-cs2u-project="er">
-                  <div class="cs2u__body">
-                    <figure class="cs2u__visual">
-                      <img src="images/ER-ss.png" alt="ER FastTrack triage-support prototype with separate patient and clinician views" loading="lazy" />
-                      <figcaption>ER FastTrack running as a single-page web app with separate patient and clinician views.</figcaption>
-                    </figure>
-                    <div class="cs2u__steps">
-                      <h4 class="cs2u__proj">ER FastTrack <span class="cs2__tagline">Emergency-room triage support &middot; solo build</span></h4>
-                      <div class="cs2u__stepnav" role="tablist" aria-label="ER FastTrack progression">
-                        <button class="cs2u__stepbtn is-active" role="tab" aria-selected="true" data-cs2u-step="er-0">The problem</button>
-                        <button class="cs2u__stepbtn" role="tab" aria-selected="false" data-cs2u-step="er-1">Triage workflow</button>
-                        <button class="cs2u__stepbtn" role="tab" aria-selected="false" data-cs2u-step="er-2">Decision boundary</button>
-                      </div>
-                      <div class="cs2u__steptext">
-                        <p data-cs2u-steptext="er-0" class="is-active">Emergency departments lose time to repeated information-gathering, and patients misjudge how urgent they are, roughly 65% overestimate and about 8% underestimate (the more dangerous case). The tool collects structured info before a clinician sees the patient and surfaces details that may need a faster look.</p>
-                        <p data-cs2u-steptext="er-1" hidden><strong>Patients report &rarr; software organizes &rarr; clinicians decide.</strong> An adaptive intake asks one question per screen; a non-diagnostic flagging engine surfaces what may need review and explains why in plain language; a nurse dashboard presents it clearly.</p>
-                        <p data-cs2u-steptext="er-2" hidden><strong>The defining boundary:</strong> it never diagnoses or ranks patients on its own. Every priority and clinical call stays with qualified staff, the constraint that shaped every later decision.</p>
-                      </div>
-                      <p class="cs2__demonstrates"><a href="projects/er-fasttrack.html">Read the full case study &rarr;</a></p>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="cs2u__project" data-cs2u-project="gather" hidden>
-                  <div class="cs2u__body">
-                    <figure class="cs2u__visual">
-                      <img data-cs2u-img="gather-0" src="images/SearchPage_AIFiltering-Gather.png" alt="Gather mid-fidelity search and AI filtering screens" loading="lazy" />
-                      <img data-cs2u-img="gather-1" src="images/SampleUserProfile-Gather.png" alt="Gather user profile for Maya, a creative university student" hidden loading="lazy" />
-                      <img data-cs2u-img="gather-2" src="images/Clusters-Gather.png" alt="Gather research findings grouped into four insight clusters" hidden loading="lazy" />
-                      <figcaption data-cs2u-cap="gather-0">An early Gather search flow with AI-assisted filtering.</figcaption>
-                      <figcaption data-cs2u-cap="gather-1" hidden>Maya's user profile: background, behaviors, frustrations, needs, and goals.</figcaption>
-                      <figcaption data-cs2u-cap="gather-2" hidden>Research findings synthesized into four insight clusters.</figcaption>
-                    </figure>
-                    <div class="cs2u__steps">
-                      <h4 class="cs2u__proj">Gather <span class="cs2__tagline">Visual reference discovery &middot; with Julia Hou</span></h4>
-                      <div class="cs2u__stepnav" role="tablist" aria-label="Gather progression">
-                        <button class="cs2u__stepbtn is-active" role="tab" aria-selected="true" data-cs2u-step="gather-0">The problem</button>
-                        <button class="cs2u__stepbtn" role="tab" aria-selected="false" data-cs2u-step="gather-1">Maya's profile</button>
-                        <button class="cs2u__stepbtn" role="tab" aria-selected="false" data-cs2u-step="gather-2">Insight clusters</button>
-                      </div>
-                      <div class="cs2u__steptext">
-                        <p data-cs2u-steptext="gather-0" class="is-active">Finding the right reference image is mostly keyword guesswork: people scroll past near-misses and jump between Pinterest, Google, and other sites. Gather explores how AI-driven personalization and smart filtering could make that more intuitive.</p>
-                        <p data-cs2u-steptext="gather-1" hidden>We started from a user profile built from preliminary research. Maya is a creative university student who makes recreational art and runs a small business, so she needs inspiration and references she can trust and credit properly. Her frustrations shaped Gather directly: tailored results, clear sourcing, and an easier way to keep track of references.</p>
-                        <div data-cs2u-steptext="gather-2" hidden>
-                          <ul class="cs2u__clusters">
-                            <li><strong>Finding the right reference.</strong> Google works when users already know what they want; Pinterest for open inspiration, but recommendations often miss the mark.</li>
-                            <li><strong>Browsing vs. searching with a goal.</strong> People explore without a starting point, then switch to targeted search once they have an idea.</li>
-                            <li><strong>Trust, attribution &amp; copyright.</strong> Tracking down proper attribution is time-consuming; users worry about stolen or AI-generated work.</li>
-                            <li><strong>Managing &amp; revisiting references.</strong> References are spread across platforms, making them hard to save and come back to.</li>
-                          </ul>
-                        </div>
-                      </div>
-                      <p class="cs2__demonstrates"><a href="projects/gather.html">Read the full case study &rarr;</a></p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 2. DESIGN -->
-            <div class="cs2__panel" role="tabpanel" id="cs2-panel-design" aria-labelledby="cs2-tab-design" hidden>
-              <p class="cs2__lead">Research-driven UI/UX. Pick a screen, then choose a topic to highlight the relevant area and read the decision behind it.</p>
-
-              <div class="cs2d2" data-cs2d2>
-                <div class="cs2d2__screens" role="tablist" aria-label="Choose a design screen">
-                  <button class="cs2d2__screen is-active" role="tab" aria-selected="true" data-cs2d2-screen="0">Gather &middot; Home</button>
-                  <button class="cs2d2__screen" role="tab" aria-selected="false" data-cs2d2-screen="1">Gather &middot; Results</button>
-                  <button class="cs2d2__screen" role="tab" aria-selected="false" data-cs2d2-screen="2">Bits of Good &middot; Duolingo</button>
-                </div>
-
-                <div class="cs2d2__body">
-                  <figure class="cs2d2__stage">
-                    <span class="cs2d2__imgwrap">
-                      <img data-cs2d2-img="0" src="images/Home-Gather.png" alt="Gather home screen with AI Search, Find Artists, and General Search" loading="lazy" />
-                      <img data-cs2d2-img="1" src="images/SearchResults%20-%20Gather.png" alt="Gather search results with match percentages and an image details panel" hidden loading="lazy" />
-                      <img data-cs2d2-img="2" src="images/Duolingo-Redesign-2.png" alt="Duolingo persona and before/after profile redesign in Figma" hidden loading="lazy" />
-                      <span class="cs2d2__hl" data-cs2d2-hl aria-hidden="true"></span>
-                    </span>
-                  </figure>
-
-                  <div class="cs2d2__topics" role="tablist" aria-label="Design decisions">
-                    <button class="cs2d2__topic is-active" role="tab" data-cs2d2-topic="0" data-hl="24,26,50,10" data-screen="0">
-                      <span class="cs2d2__topic-t">Three ways to search</span>
-                      <span class="cs2d2__topic-d">AI Search takes a plain-language prompt; Find Artists and General Search sit beside it, so people choose how they look.</span>
-                    </button>
-                    <button class="cs2d2__topic" role="tab" data-cs2d2-topic="1" data-hl="1,6,22,56" data-screen="0">
-                      <span class="cs2d2__topic-t">Persistent navigation</span>
-                      <span class="cs2d2__topic-d">A left sidebar keeps Explore, Artists, and Collections (plus recent searches) in reach, so searching never feels like a dead end.</span>
-                    </button>
-                    <button class="cs2d2__topic" role="tab" data-cs2d2-topic="2" data-hl="10,40,13,42" data-screen="1">
-                      <span class="cs2d2__topic-t">Match percentages</span>
-                      <span class="cs2d2__topic-d">Each result shows a match percentage and a short "why this matches" reason, so the ranking isn't a black box.</span>
-                    </button>
-                    <button class="cs2d2__topic" role="tab" data-cs2d2-topic="3" data-hl="76,22,22,62" data-screen="1">
-                      <span class="cs2d2__topic-t">Attribution built in</span>
-                      <span class="cs2d2__topic-d">Opening a result reveals the real creator, original source, and license terms with a citation, answering the trust cluster from research.</span>
-                    </button>
-                    <button class="cs2d2__topic" role="tab" data-cs2d2-topic="4" data-hl="0.5,45,37,53" data-screen="2">
-                      <span class="cs2d2__topic-t">Grounded in a persona</span>
-                      <span class="cs2d2__topic-d">I was given a user persona and built the Duolingo profile redesign around it, so layout choices trace back to a real user's needs.</span>
-                    </button>
-                    <button class="cs2d2__topic" role="tab" data-cs2d2-topic="5" data-hl="38,29,54,69" data-screen="2">
-                      <span class="cs2d2__topic-t">Before &amp; after with Auto Layout</span>
-                      <span class="cs2d2__topic-d">Rebuilt in Figma with Auto Layout to tighten hierarchy and spacing between the original and the redesign.</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <p class="cs2__demonstrates"><strong>Shows:</strong> turning research into interface decisions. <a href="projects/gather.html">Gather designs &rarr;</a> &nbsp;&middot;&nbsp; <a href="projects/bits-of-good.html">Bits of Good redesigns &rarr;</a></p>
-            </div>
-
-            <!-- 3. BUILD -->
-            <div class="cs2__panel" role="tabpanel" id="cs2-panel-build" aria-labelledby="cs2-tab-build" hidden>
-              <p class="cs2__lead">Design only matters once it's real. Select a project to see the contribution and a large view.</p>
-
-              <div class="cs2b" data-cs2b>
-                <ul class="cs2b__list" role="tablist" aria-label="Choose a build project">
-                  <li><button class="cs2b__item is-active" role="tab" aria-selected="true" data-cs2b-pick="ignition">
-                    <span class="cs2b__name">Ignition Portal</span><span class="cs2b__sub">Hackathon team &middot; July 2026</span>
-                  </button></li>
-                  <li><button class="cs2b__item" role="tab" aria-selected="false" data-cs2b-pick="unraveling">
-                    <span class="cs2b__name">Unraveling</span><span class="cs2b__sub">Game UI &middot; GT VGDev</span>
-                  </button></li>
-                  <li><button class="cs2b__item" role="tab" aria-selected="false" data-cs2b-pick="flower">
-                    <span class="cs2b__name">The Flower</span><span class="cs2b__sub">2D platformer &middot; GameMaker</span>
-                  </button></li>
-                </ul>
-
-                <div class="cs2b__stage">
-                  <figure class="cs2b__shot is-active" data-cs2b-shot="ignition">
-                    <img src="images/Ignition-Solution.png" alt="Ignition Portal onboarding dashboard with a checklist and progress bar" loading="lazy" />
-                    <figcaption>At the GT IGNITE Hackathon, our three-person team took a survey finding (44 responses; "too many platforms" was the top struggle) to a working onboarding portal. I owned research and helped drive the UI and user flows, using Claude to prototype quickly. <strong>Shows:</strong> teamwork and AI-assisted prototyping under time pressure. <a href="projects/gt-ignite.html">Read more &rarr;</a></figcaption>
-                  </figure>
-                  <figure class="cs2b__shot" data-cs2b-shot="unraveling" hidden>
-                    <img src="images/Settings-Unravel.png" alt="Unraveling settings menu over the dark game background" loading="lazy" />
-                    <figcaption>As one UI designer inside VGDev's 100+ member team, I design start screens, menus, a paranoia overlay, and a music toggle in Figma, keeping styling dark and tense while structure stays readable, and revising to match a shared direction. <strong>Shows:</strong> design inside a large collaborative team. <a href="projects/unraveling.html">Read more &rarr;</a></figcaption>
-                  </figure>
-                  <figure class="cs2b__shot" data-cs2b-shot="flower" hidden>
-                    <img src="images/TheFlowerGame-ss.png" alt="Gameplay screenshot from The Flower with Ruby and collectible carrots" loading="lazy" />
-                    <figcaption>A solo game I'm building in GameMaker (GML) with hand-drawn pixel art: movement and animation, double jump, heart-based health, carrot collection, hazards, and slope physics. <strong>Shows:</strong> end-to-end technical implementation on my own. <a href="projects/the-flower.html">Read more &rarr;</a></figcaption>
-                  </figure>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. IMPROVE -->
-            <div class="cs2__panel" role="tabpanel" id="cs2-panel-improve" aria-labelledby="cs2-tab-improve" hidden>
-              <p class="cs2__lead">Looking back per project: what I'd evaluate, change, or investigate next. Forward-looking ideas are labeled as hypothetical, not completed work.</p>
-
-              <div class="cs2i">
-                <article class="cs2i__card">
-                  <h4>Gather</h4>
-                  <p class="cs2i__did"><strong>What I did:</strong> grounded the design in a persona and four research clusters before building screens, with Julia Hou.</p>
-                  <p class="cs2i__next"><span class="cs2i__flag">Hypothetical next</span> Run usability testing on the hi-fi flows to check whether the attribution and filtering actually feel clear to users.</p>
-                </article>
-                <article class="cs2i__card">
-                  <h4>ER FastTrack</h4>
-                  <p class="cs2i__did"><strong>What I did:</strong> made a deliberate tradeoff, keeping the software non-diagnostic for safety and clinician trust, and built accessibility in (large targets, plain language, ARIA).</p>
-                  <p class="cs2i__next"><span class="cs2i__flag">Hypothetical next</span> Test the accessibility and flagging with real emergency-department staff to validate it under stress.</p>
-                </article>
-                <article class="cs2i__card">
-                  <h4>Unraveling</h4>
-                  <p class="cs2i__did"><strong>What I did:</strong> revised my UI based on feedback from VGDev's 100+ person team to fit a shared visual direction.</p>
-                  <p class="cs2i__next"><span class="cs2i__flag">Hypothetical next</span> Pressure-test the paranoia overlay's legibility across more in-game scenes before locking it in.</p>
-                </article>
-                <article class="cs2i__card">
-                  <h4>The Flower</h4>
-                  <p class="cs2i__did"><strong>What I did:</strong> built the core systems solo in GameMaker, and the core movement already feels good.</p>
-                  <p class="cs2i__next"><span class="cs2i__flag">Hypothetical next</span> Finish the content and play-test with others to tune difficulty and level pacing.</p>
-                </article>
-              </div>
-              <p class="cs2__note cs2__note--wide"><strong>The throughline:</strong> start from a real need, make a deliberate tradeoff, and stay open to revising, the product thinking I want to keep sharpening.</p>
-            </div>
-
-              </div>
-
-              <div class="cs2__controls">
-                <button class="cs2__nav cs2__nav--prev" id="cs2Prev" aria-label="Previous stage" disabled>&larr; Previous</button>
-                <span class="cs2__progress" id="cs2Progress" aria-hidden="true">Stage 1 of 4</span>
-                <button class="cs2__nav cs2__nav--next" id="cs2Next" aria-label="Next stage">Next &rarr;</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Lightbox for inspecting a screenshot at full size -->
-          <div class="cs2lb" id="cs2Lightbox" hidden aria-hidden="true">
-            <div class="cs2lb__backdrop" data-cs2lb-close></div>
-            <div class="cs2lb__dialog" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
-              <button class="cs2lb__close" id="cs2LbClose" aria-label="Close enlarged image" data-cs2lb-close>&times;</button>
-              <img class="cs2lb__img" id="cs2LbImg" src="" alt="" />
-              <p class="cs2lb__cap" id="cs2LbCap"></p>
-            </div>
-          </div>
-        </div>
+        <ol class="howto reveal">
+          <li class="howto__step">
+            <span class="howto__num">01</span>
+            <h3 class="howto__title">Understand</h3>
+            <p class="howto__text">Read the space before touching Figma. For ER FastTrack that meant learning how triage actually works; for Ignition, a survey of 44 students instead of my own guesses.</p>
+          </li>
+          <li class="howto__step">
+            <span class="howto__num">02</span>
+            <h3 class="howto__title">Design</h3>
+            <p class="howto__text">Turn the research into screens, and let it overrule me. In Gather, the research pushed us from a wall of filters toward AI reading a plain-language prompt.</p>
+          </li>
+          <li class="howto__step">
+            <span class="howto__num">03</span>
+            <h3 class="howto__title">Build</h3>
+            <p class="howto__text">Make it real — a working prototype, a game, a shipped UI. I write the code (sometimes AI-assisted) because designing the thing I build keeps me honest about what's possible.</p>
+          </li>
+          <li class="howto__step">
+            <span class="howto__num">04</span>
+            <h3 class="howto__title">Reconsider</h3>
+            <p class="howto__text">Notice where I was wrong. The ER tool nearly tried to rank patients' urgency until I realized that's a clinician's call, not software's — so I cut it.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -433,7 +203,7 @@
     <section class="section section--tint section-reveal" id="skills">
       <div class="wrap">
         <p class="section__kicker reveal">03 / Skills</p>
-        <h2 class="section__title reveal">What I work with.</h2>
+        <h2 class="section__title reveal">The tools, roughly sorted.</h2>
 
         <div class="skills reveal" id="skills2">
           <div class="skills__tabs" role="tablist" aria-label="Skill categories">
@@ -473,8 +243,8 @@
     <!-- ============ 5. EXPERIENCE / INVOLVEMENT ============ -->
     <section class="section section-reveal" id="experience">
       <div class="wrap">
-        <p class="section__kicker reveal">04 / Experience &amp; Involvement</p>
-        <h2 class="section__title reveal">Where I've been building.</h2>
+        <p class="section__kicker reveal">04 / Experience</p>
+        <h2 class="section__title reveal">Where I've been learning in public.</h2>
 
         <ol class="timeline">
           <li class="timeline__item reveal">
@@ -516,10 +286,10 @@
     <section class="section section--cta section-reveal" id="contact">
       <div class="wrap wrap--narrow">
         <p class="section__kicker section__kicker--light reveal">05 / Contact</p>
-        <h2 class="section__title section__title--light reveal">Let's work on something.</h2>
+        <h2 class="section__title section__title--light reveal">Say hi.</h2>
         <p class="contact__lede reveal">
-          I'm looking for internships and open to design or engineering collaborations. Email or
-          LinkedIn is the quickest way to reach me.
+          I'm after a Summer 2027 internship — design, engineering, or the messy middle. If you've
+          got something to build, email's the fastest way to reach me.
         </p>
         <div class="contact__actions reveal">
           <a class="btn btn--light" href="mailto:tmehta0202@gmail.com">✉️ tmehta0202@gmail.com</a>
