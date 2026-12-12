@@ -24,8 +24,6 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- Subtle cursor-following glow (decorative; toggled on by JS, disabled for reduced motion / touch) -->
-  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
-
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <div class="nav__inner">
@@ -38,13 +36,17 @@
 
       <nav class="nav__links" id="navLinks" aria-label="Primary">
         <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
-        <a href="#projects" class="nav__link">Projects</a>
+        <a href="#work" class="nav__link">Work</a>
         <a href="about.html" class="nav__link">About</a>
         <a href="#skills" class="nav__link">Skills</a>
         <a href="projects.html" class="nav__link">All Projects</a>
         <a href="resume.html" class="nav__link">Résumé</a>
         <a href="#contact" class="nav__link nav__link--cta">Contact</a>
       </nav>
+
+      <button class="nav__theme" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+        <span class="nav__theme-icon" aria-hidden="true"></span>
+      </button>
 
       <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
         <span></span><span></span><span></span>
@@ -54,22 +56,20 @@
 
   <main id="main">
 
-    <!-- ============ 1. HERO / LANDING ============ -->
+    <!-- ============ 1. HERO / LANDING ("The Index") ============ -->
     <section class="hero" id="hero">
       <div class="hero__bg" aria-hidden="true">
-        <span class="blob blob--1"></span>
-        <span class="blob blob--2"></span>
-        <span class="blob blob--3"></span>
-        <canvas class="hero__particles" id="heroParticles"></canvas>
+        <span class="aurora aurora--1"></span>
+        <span class="aurora aurora--2"></span>
       </div>
 
       <div class="hero__inner">
         <div class="hero__text reveal">
-          <p class="hero__eyebrow">Computational Media · Georgia Tech</p>
+          <p class="hero__eyebrow">Tanisi Mehta — Atlanta, GA</p>
           <h1 class="hero__title" id="heroTitle">
-            <span class="magnetic-line" data-magnetic>Hey, I'm <span class="grad">Tanisi</span>!</span>
+            I design the thing <span class="grad">and</span> build it.
           </h1>
-          <p class="hero__typeline">I like working where <span class="type" aria-live="polite"><span class="type__text" id="typeText">design meets technology.</span><span class="type__caret" aria-hidden="true"></span></span></p>
+          <p class="hero__typeline">Right now that looks like <span class="type" aria-live="polite"><span class="type__text" id="typeText">an ER triage tool.</span><span class="type__caret" aria-hidden="true"></span></span></p>
           <p class="hero__lede">
             I study Computational Media at Georgia Tech, which is sort of half computer science and
             half design. I like taking something that feels clunky, figuring out why, and building a
@@ -92,13 +92,13 @@
         </div>
       </div>
 
-      <a href="#projects" class="hero__scroll" aria-label="Scroll to projects">
+      <a href="#work" class="hero__scroll" aria-label="Scroll to work">
         <span></span>
       </a>
     </section>
 
     <!-- ============ 2. FEATURED PROJECTS ============ -->
-    <section class="section section-reveal" id="projects">
+    <section class="section section-reveal" id="work">
       <div class="wrap">
         <p class="section__kicker reveal">01 / Featured Projects</p>
         <h2 class="section__title reveal">A few things I've made.</h2>
@@ -107,53 +107,56 @@
           going in. Click into any of them for the longer version.
         </p>
 
-        <div class="tiles tiles--featured">
+        <div class="tiles tiles--editorial">
 
-          <!-- Gather -->
-          <article class="tile reveal">
-            <div class="tile__media tile__media--contain">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <img src="images/Gather-Icon-2.png" alt="Gather project icon" loading="lazy" />
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">Gather</h3>
-              <p class="tile__meta">Visual reference discovery · Figma concept · September - November 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/gather.html">Read more →</a>
+          <!-- ER FastTrack (large, flagship) -->
+          <article class="tile tile--lead reveal">
+            <a class="tile__link" href="projects/er-fasttrack.html" aria-label="ER FastTrack case study">
+              <div class="tile__media">
+                <span class="tile__tag tile__tag--star">Try it live</span>
+                <img src="images/ER-ss.png" alt="ER FastTrack triage-support prototype, patient and clinician views" loading="lazy" />
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">ER FastTrack</h3>
+                <p class="tile__meta">Healthcare UX · solo build · 2026</p>
+                <p class="tile__note">I started by trying to make the interface judge how urgent a patient was. Then I realized that's the nurse's job, not the software's. So it only helps patients say what's wrong — clearly.</p>
+                <span class="tile__btn">Open the live prototype →</span>
+              </div>
+            </a>
           </article>
 
-          <!-- Ignition Portal -->
+          <!-- Gather (small) -->
           <article class="tile reveal">
-            <div class="tile__media">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <video muted playsinline preload="metadata" aria-label="Ignition Portal onboarding demo preview">
-                <source src="images/Website-Demo.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">Ignition Portal</h3>
-              <p class="tile__meta">Team hackathon project · July 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/gt-ignite.html">Read more →</a>
+            <a class="tile__link" href="projects/gather.html" aria-label="Gather case study">
+              <div class="tile__media tile__media--contain">
+                <span class="tile__tag">Design · with Julia Hou</span>
+                <img src="images/Gather-Icon-2.png" alt="Gather project icon" loading="lazy" />
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">Gather</h3>
+                <p class="tile__meta">AI visual reference discovery · Figma</p>
+                <p class="tile__note">A wall of filters felt like homework. Moving to hi-fi, we let the AI read a plain prompt instead.</p>
+                <span class="tile__btn">Read more →</span>
+              </div>
+            </a>
           </article>
 
-          <!-- ER FastTrack -->
+          <!-- Ignition Portal (small) -->
           <article class="tile reveal">
-            <div class="tile__media">
-              <span class="tile__tag tile__tag--star">★ Featured</span>
-              <img src="images/ER-ss.png" alt="Screenshot of the ER FastTrack triage-support prototype" loading="lazy" />
-            </div>
-            <div class="tile__body">
-              <h3 class="tile__title">ER FastTrack</h3>
-              <p class="tile__meta">Web app · Healthcare UX · Sept 2026</p>
-              <div class="tile__cta">
-                <a class="tile__btn" href="projects/er-fasttrack.html">Read more →</a>
+            <a class="tile__link" href="projects/gt-ignite.html" aria-label="Ignition Portal case study">
+              <div class="tile__media">
+                <span class="tile__tag">Hackathon · team of 3</span>
+                <video muted playsinline preload="metadata" aria-label="Ignition Portal onboarding demo preview">
+                  <source src="images/Website-Demo.mp4" type="video/mp4" />
+                </video>
               </div>
-            </div>
+              <div class="tile__body">
+                <h3 class="tile__title">Ignition Portal</h3>
+                <p class="tile__meta">Student onboarding · July 2026</p>
+                <p class="tile__note">I assumed I knew what new students needed. A 44-person survey corrected me fast.</p>
+                <span class="tile__btn">Read more →</span>
+              </div>
+            </a>
           </article>
 
         </div>
@@ -164,8 +167,8 @@
       </div>
     </section>
 
-    <!-- ============ 2. CASE STUDY: FROM USER INSIGHT TO PRODUCT DECISION ============ -->
-    <section class="section section-reveal" id="casestudy">
+    <!-- ============ 2. HOW I WORK (static process strip) ============ -->
+    <section class="section section-reveal" id="process">
       <div class="wrap">
         <p class="section__kicker reveal">02 / How I Think</p>
         <h2 class="section__title reveal">From a hunch to an actual decision</h2>
