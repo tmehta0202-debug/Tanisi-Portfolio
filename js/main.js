@@ -317,6 +317,60 @@
     navLinksList.forEach(function (l) { navObserver.observe(l, { attributes: true, attributeFilter: ["class"] }); });
   }
 
+  /* ---- Generative hero particles (gentle floating shapes) ---- */
+  var canvas = document.getElementById("heroParticles");
+  if (canvas && canvas.getContext && !reduceMotion) {
+    var ctx = canvas.getContext("2d");
+    var hero = canvas.closest(".hero");
+    var particles = [];
+    var colors = ["rgba(244,180,206,0.26)", "rgba(139,187,232,0.22)", "rgba(155,211,174,0.20)"];
+    var running = true;
+
+    function size() {
+      var r = hero.getBoundingClientRect();
+      canvas.width = r.width; canvas.height = r.height;
+      var count = Math.min(14, Math.max(6, Math.round(r.width / 110)));
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * r.width,
+          y: Math.random() * r.height,
+          rad: 6 + Math.random() * 20,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          c: colors[i % colors.length]
+        });
+      }
+    }
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -40) p.x = canvas.width + 40;
+        if (p.x > canvas.width + 40) p.x = -40;
+        if (p.y < -40) p.y = canvas.height + 40;
+        if (p.y > canvas.height + 40) p.y = -40;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.rad, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    size();
+    frame();
+    window.addEventListener("resize", size);
+    // Pause when the hero scrolls out of view to save battery.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          running = en.isIntersecting;
+          if (running) frame();
+        });
+      }, { threshold: 0 }).observe(hero);
+    }
+  }
 })();
 
 /* ---- Keep screenshot previews crisp: never render an image wider than its
