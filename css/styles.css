@@ -75,6 +75,20 @@ html.theme-dark {
 }
 html { background: var(--bg); transition: background-color .25s ease; }
 
+/* Dark mode: headings/labels that hardcode navy become light so they stay readable */
+html.theme-dark .slide__title,
+html.theme-dark .detail-hero__title,
+html.theme-dark .cs-section__title,
+html.theme-dark .cs-figure__cap strong,
+html.theme-dark .cs-grid__item h4,
+html.theme-dark .cs-flow__step h4,
+html.theme-dark .cs-steps h4,
+html.theme-dark .cs-stat__num,
+html.theme-dark .hero__stat-num,
+html.theme-dark .cv__row h3,
+html.theme-dark .cv__skills h4,
+html.theme-dark .sprite-demo__note strong { color: var(--ink); }
+
 /* Floating light/dark toggle (works on every page) */
 .theme-toggle {
   position: fixed; top: 16px; right: 16px; z-index: 1500;
@@ -380,7 +394,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 }
 .tile__tag--star { background: var(--grad); }
 .tile__body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
-.tile__title { font-family: var(--font-disp); font-size: 1.22rem; font-weight: 600; line-height: 1.25; color: var(--navy); }
+.tile__title { font-family: var(--font-disp); font-size: 1.22rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
 .tile__meta { color: var(--ink-3); font-size: .86rem; margin-top: 6px; }
 .tile__desc { color: var(--ink-2); font-size: .94rem; margin-top: 12px; }
 .tile__cta { margin-top: auto; padding-top: 18px; }
