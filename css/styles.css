@@ -107,50 +107,16 @@ html.theme-dark .theme-toggle .icon-sun { display: block; }
 
 /* ---------------- Page transition (blue fill on project click) ---------------- */
 /* Diagonal paint-stroke page transition: full-height slabs, skewed,
-   sweeping horizontally (left -> right) in a staggered sequence. */
+   clean blue lines that DRAW across (stroke-dashoffset) to cover, line by line. */
 .page-wipe {
   position: fixed; inset: 0; z-index: 3000; pointer-events: none;
-  overflow: hidden;
 }
-.page-wipe__stroke {
-  position: absolute; top: -8%; height: 116%;
-  width: 34vw; /* wide so overlapping slabs fully cover, incl. the skew */
-  background: var(--grad);
-  transform: skewX(-14deg) translateX(-160vw);
-  will-change: transform;
-}
-/* lay the strokes across the screen, each offset so they overlap seamlessly */
-.page-wipe__stroke:nth-child(1) { left: -20vw; }
-.page-wipe__stroke:nth-child(2) { left:   5vw; }
-.page-wipe__stroke:nth-child(3) { left:  30vw; }
-.page-wipe__stroke:nth-child(4) { left:  55vw; }
-.page-wipe__stroke:nth-child(5) { left:  80vw; }
-
-/* COVER: slabs sweep in from the left to fill the screen (staggered) */
-.page-wipe.is-covering .page-wipe__stroke {
-  transform: skewX(-14deg) translateX(0);
-  transition: transform .5s cubic-bezier(.65,0,.35,1);
-}
-.page-wipe.is-covering .page-wipe__stroke:nth-child(1) { transition-delay: 0s; }
-.page-wipe.is-covering .page-wipe__stroke:nth-child(2) { transition-delay: .05s; }
-.page-wipe.is-covering .page-wipe__stroke:nth-child(3) { transition-delay: .1s; }
-.page-wipe.is-covering .page-wipe__stroke:nth-child(4) { transition-delay: .15s; }
-.page-wipe.is-covering .page-wipe__stroke:nth-child(5) { transition-delay: .2s; }
-
-/* REVEAL: on the new page, slabs start covering, then sweep off to the right */
-.page-wipe.is-revealing .page-wipe__stroke {
-  transform: skewX(-14deg) translateX(0);
-}
-.page-wipe.is-revealing.go .page-wipe__stroke {
-  transform: skewX(-14deg) translateX(160vw);
-  transition: transform .5s cubic-bezier(.65,0,.35,1);
-}
-.page-wipe.is-revealing.go .page-wipe__stroke:nth-child(1) { transition-delay: .2s; }
-.page-wipe.is-revealing.go .page-wipe__stroke:nth-child(2) { transition-delay: .15s; }
-.page-wipe.is-revealing.go .page-wipe__stroke:nth-child(3) { transition-delay: .1s; }
-.page-wipe.is-revealing.go .page-wipe__stroke:nth-child(4) { transition-delay: .05s; }
-.page-wipe.is-revealing.go .page-wipe__stroke:nth-child(5) { transition-delay: 0s; }
-
+.page-wipe__svg { width: 100%; height: 100%; display: block; }
+/* gradient stops track the site blue/green (and theme) */
+.pw-stop-a { stop-color: var(--blue); }
+.pw-stop-b { stop-color: var(--sky); }
+.pw-stop-c { stop-color: var(--green); }
+.page-wipe__svg line { stroke-linecap: butt; }
 @media (prefers-reduced-motion: reduce) {
   .page-wipe { display: none !important; }
 }
