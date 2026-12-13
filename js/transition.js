@@ -1,18 +1,18 @@
 /* ============================================================
-   Page transition — clean blue lines that DRAW across the
-   screen (left -> right, line by line) to fully cover it when
-   opening a project, then un-draw to reveal the new page.
-   Each line is a bar whose width grows 0 -> 100%, so it paints
-   itself across. Honors reduced-motion.
+   Page transition — clean blue lines that DRAW downward
+   (top -> bottom), column by column across the width, to fully
+   cover the screen when opening a project, then un-draw to
+   reveal the new page. Each line is a column whose height grows
+   0 -> 100%, so it paints itself down. Honors reduced-motion.
    ============================================================ */
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var LINES = 7;
-  var DRAW_MS = 560;
-  var STAGGER = 60;
+  var LINES = 9;        // vertical columns across the width
+  var DRAW_MS = 540;
+  var STAGGER = 45;
 
   function buildOverlay() {
     var wrap = document.createElement("div");
@@ -21,8 +21,8 @@
     for (var i = 0; i < LINES; i++) {
       var ln = document.createElement("span");
       ln.className = "page-wipe__line";
-      ln.style.top = (i * (100 / LINES)) + "%";
-      ln.style.height = (100 / LINES + 0.6) + "%"; // slight overlap = solid cover
+      ln.style.left = (i * (100 / LINES)) + "%";
+      ln.style.width = (100 / LINES + 0.6) + "%"; // slight overlap = solid cover
       wrap.appendChild(ln);
       lines.push(ln);
     }
@@ -31,26 +31,25 @@
   }
   function remove(w) { if (w && w.parentNode) w.parentNode.removeChild(w); }
 
-  /* grow each line's width (cover) or shrink it (reveal), staggered */
+  /* grow each column's height downward (cover) or shrink upward (reveal) */
   function run(lines, mode, done) {
     var n = lines.length, finished = 0, called = false;
     function finish() { if (!called) { called = true; if (done) done(); } }
     lines.forEach(function (ln, i) {
-      var order = (mode === "reveal") ? (n - 1 - i) : i;
-      // cover: 0 -> 100% from the left. reveal: 100% -> 0 off to the right.
+      var order = i; // left -> right sweep for both cover and reveal
       if (mode === "reveal") {
-        ln.style.width = "100%"; ln.style.left = "0"; ln.style.right = "auto";
+        ln.style.top = "0"; ln.style.bottom = "auto"; ln.style.height = "100%";
       } else {
-        ln.style.width = "0%"; ln.style.left = "0"; ln.style.right = "auto";
+        ln.style.top = "0"; ln.style.bottom = "auto"; ln.style.height = "0%";
       }
       ln.getBoundingClientRect();
       setTimeout(function () {
-        ln.style.transition = "width " + DRAW_MS + "ms cubic-bezier(.65,.02,.3,1)";
+        ln.style.transition = "height " + DRAW_MS + "ms cubic-bezier(.65,.02,.3,1)";
         if (mode === "reveal") {
-          // shrink toward the right edge so it "un-draws" off-screen
-          ln.style.left = "auto"; ln.style.right = "0"; ln.style.width = "0%";
+          // retract upward: anchor to the bottom, collapse height to 0
+          ln.style.top = "auto"; ln.style.bottom = "0"; ln.style.height = "0%";
         } else {
-          ln.style.width = "100%";
+          ln.style.height = "100%";
         }
         ln.addEventListener("transitionend", function () {
           finished++; if (finished === n) finish();
