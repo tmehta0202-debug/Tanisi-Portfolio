@@ -112,10 +112,6 @@ html.theme-dark .theme-toggle .icon-sun { display: block; }
   position: fixed; inset: 0; z-index: 3000; pointer-events: none;
 }
 .page-wipe__svg { width: 100%; height: 100%; display: block; }
-/* gradient stops track the site blue/green (and theme) */
-.pw-stop-a { stop-color: var(--blue); }
-.pw-stop-b { stop-color: var(--sky); }
-.pw-stop-c { stop-color: var(--green); }
 .page-wipe__svg line { stroke-linecap: butt; }
 @media (prefers-reduced-motion: reduce) {
   .page-wipe { display: none !important; }
