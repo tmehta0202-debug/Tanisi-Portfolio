@@ -1,23 +1,30 @@
 /* ============================================================
-   Page transition — a blue circle fills the screen from the
-   click point when navigating to a project page, then fades
-   away on the destination page for a continuous feel.
+   Page transition — diagonal blue paint strokes sweep across
+   the screen (left -> right) when opening a project page, then
+   sweep off on the destination page to reveal it.
    Shared across every page. Honors reduced-motion.
    ============================================================ */
 (function () {
   "use strict";
 
+  var STROKES = 5;
   var reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function makeWipe() {
     var w = document.createElement("div");
     w.className = "page-wipe";
+    for (var i = 0; i < STROKES; i++) {
+      var s = document.createElement("span");
+      s.className = "page-wipe__stroke";
+      w.appendChild(s);
+    }
     document.body.appendChild(w);
     return w;
   }
+  function remove(w) { if (w && w.parentNode) w.parentNode.removeChild(w); }
 
-  /* ---- Reveal on arrival: if we came through the transition, fade it out ---- */
+  /* ---- Reveal on arrival: strokes start covering, then sweep off right ---- */
   function revealIfNeeded() {
     var came;
     try { came = sessionStorage.getItem("pageWipe"); } catch (e) { came = null; }
@@ -26,50 +33,44 @@
     if (reduceMotion) return;
 
     var w = makeWipe();
-    // center the reveal; start fully covering, then fade out
-    w.style.setProperty("--wipe-x", "50%");
-    w.style.setProperty("--wipe-y", "50%");
-    // force layout, then switch to revealing (covered -> transparent)
-    w.getBoundingClientRect();
     w.classList.add("is-revealing");
-    w.addEventListener("transitionend", function () {
-      if (w.parentNode) w.parentNode.removeChild(w);
-    }, { once: true });
-    // safety cleanup
-    setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 1200);
+    w.getBoundingClientRect();              // lock the covered start state
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { w.classList.add("go"); });
+    });
+    var last = w.lastElementChild;
+    if (last) last.addEventListener("transitionend", function () { remove(w); }, { once: true });
+    setTimeout(function () { remove(w); }, 1300); // safety
   }
 
-  /* ---- Leave: expand the blue circle from the click, then navigate ---- */
+  /* ---- Leave: strokes sweep in to cover, then navigate ---- */
   function isProjectLink(a) {
     if (!a) return false;
     var href = a.getAttribute("href") || "";
-    // match links that go to a project case-study page
     return /(^|\/)projects\/[a-z0-9-]+\.html$/i.test(href);
   }
 
   function onClick(e) {
-    // ignore modified clicks / new-tab intent
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
         e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || a.target === "_blank" || !isProjectLink(a)) return;
 
     var href = a.href;
-    if (reduceMotion) return; // let the browser navigate normally
+    if (reduceMotion) return; // normal navigation
 
     e.preventDefault();
     try { sessionStorage.setItem("pageWipe", "1"); } catch (err) {}
 
     var w = makeWipe();
-    w.style.setProperty("--wipe-x", e.clientX + "px");
-    w.style.setProperty("--wipe-y", e.clientY + "px");
-    w.getBoundingClientRect(); // force start state
+    w.getBoundingClientRect();
     w.classList.add("is-covering");
 
     var navigated = false;
     function go() { if (!navigated) { navigated = true; window.location.href = href; } }
-    w.addEventListener("transitionend", go, { once: true });
-    setTimeout(go, 600); // fallback if transitionend doesn't fire
+    var last = w.lastElementChild; // last stroke finishes last (has largest delay)
+    if (last) last.addEventListener("transitionend", go, { once: true });
+    setTimeout(go, 850); // fallback
   }
 
   document.addEventListener("click", onClick);
@@ -80,11 +81,7 @@
     revealIfNeeded();
   }
 
-  // If restored from bfcache, make sure no stale overlay lingers.
   window.addEventListener("pageshow", function (ev) {
-    if (ev.persisted) {
-      var old = document.querySelector(".page-wipe");
-      if (old && old.parentNode) old.parentNode.removeChild(old);
-    }
+    if (ev.persisted) remove(document.querySelector(".page-wipe"));
   });
 })();
