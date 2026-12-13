@@ -1,30 +1,92 @@
 /* ============================================================
-   Page transition — diagonal blue paint strokes sweep across
-   the screen (left -> right) when opening a project page, then
-   sweep off on the destination page to reveal it.
-   Shared across every page. Honors reduced-motion.
+   Page transition — clean blue lines that DRAW across the
+   screen (left -> right, line by line) to fully cover it when
+   opening a project, then un-draw to reveal the new page.
+   Uses an SVG stroke-dashoffset animation so each line paints
+   itself rather than sliding in. Honors reduced-motion.
    ============================================================ */
 (function () {
   "use strict";
 
-  var STROKES = 5;
   var reduceMotion = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function makeWipe() {
-    var w = document.createElement("div");
-    w.className = "page-wipe";
-    for (var i = 0; i < STROKES; i++) {
-      var s = document.createElement("span");
-      s.className = "page-wipe__stroke";
-      w.appendChild(s);
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var VW = 100, VH = 100;          // viewBox units (we stretch to the viewport)
+  var STROKE_W = VH / 7;           // 7 lines cover the height
+  var LINES = 8;                   // a touch of overlap so coverage is solid
+  var DRAW_MS = 620;               // total draw time
+  var STAGGER = 55;                // ms between each line starting
+
+  function buildOverlay() {
+    var wrap = document.createElement("div");
+    wrap.className = "page-wipe";
+
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("class", "page-wipe__svg");
+    svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
+    svg.setAttribute("preserveAspectRatio", "none");
+
+    // gradient in the site blue/green
+    var defs = document.createElementNS(SVGNS, "defs");
+    defs.innerHTML =
+      '<linearGradient id="pwGrad" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0" class="pw-stop-a"/>' +
+      '<stop offset="0.55" class="pw-stop-b"/>' +
+      '<stop offset="1" class="pw-stop-c"/></linearGradient>' +
+      // soft/feathered brush tip so the leading edge looks slightly textured
+      '<filter id="pwTip" x="-5%" y="-5%" width="110%" height="110%">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.9 0.12" numOctaves="1" seed="7" result="n"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>';
+    svg.appendChild(defs);
+
+    var g = document.createElementNS(SVGNS, "g");
+    g.setAttribute("filter", "url(#pwTip)");
+    svg.appendChild(g);
+
+    var lines = [];
+    for (var i = 0; i < LINES; i++) {
+      var y = (STROKE_W / 2) + i * (VH - STROKE_W) / (LINES - 1);
+      var ln = document.createElementNS(SVGNS, "line");
+      ln.setAttribute("x1", "0"); ln.setAttribute("y1", y.toFixed(3));
+      ln.setAttribute("x2", String(VW)); ln.setAttribute("y2", y.toFixed(3));
+      ln.setAttribute("stroke", "url(#pwGrad)");
+      ln.setAttribute("stroke-width", (STROKE_W * 1.06).toFixed(3));
+      ln.setAttribute("pathLength", "1");
+      ln.style.strokeDasharray = "1";
+      g.appendChild(ln);
+      lines.push(ln);
     }
-    document.body.appendChild(w);
-    return w;
+    wrap.appendChild(svg);
+    document.body.appendChild(wrap);
+    return { wrap: wrap, lines: lines };
   }
+
   function remove(w) { if (w && w.parentNode) w.parentNode.removeChild(w); }
 
-  /* ---- Reveal on arrival: strokes start covering, then sweep off right ---- */
+  // animate each line's dashoffset from 1 (hidden) -> 0 (drawn) or the reverse
+  function animate(lines, mode, done) {
+    var n = lines.length, finished = 0;
+    lines.forEach(function (ln, i) {
+      // index order: cover draws top->bottom; reveal un-draws bottom->top
+      var order = (mode === "reveal") ? (n - 1 - i) : i;
+      var startOffset = (mode === "reveal") ? 0 : 1;
+      var endOffset   = (mode === "reveal") ? 1 : 0;
+      ln.style.strokeDashoffset = String(startOffset);
+      ln.getBoundingClientRect();
+      setTimeout(function () {
+        ln.style.transition = "stroke-dashoffset " + DRAW_MS + "ms cubic-bezier(.65,.02,.3,1)";
+        ln.style.strokeDashoffset = String(endOffset);
+        ln.addEventListener("transitionend", function () {
+          finished++; if (finished === n && done) done();
+        }, { once: true });
+      }, order * STAGGER);
+    });
+    // fallback
+    setTimeout(function () { if (done) done(); }, DRAW_MS + n * STAGGER + 250);
+  }
+
+  /* ---- Reveal on arrival ---- */
   function revealIfNeeded() {
     var came;
     try { came = sessionStorage.getItem("pageWipe"); } catch (e) { came = null; }
@@ -32,18 +94,15 @@
     try { sessionStorage.removeItem("pageWipe"); } catch (e) {}
     if (reduceMotion) return;
 
-    var w = makeWipe();
-    w.classList.add("is-revealing");
-    w.getBoundingClientRect();              // lock the covered start state
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { w.classList.add("go"); });
-    });
-    var last = w.lastElementChild;
-    if (last) last.addEventListener("transitionend", function () { remove(w); }, { once: true });
-    setTimeout(function () { remove(w); }, 1300); // safety
+    var o = buildOverlay();
+    // start fully covered (all lines drawn), then un-draw
+    o.lines.forEach(function (ln) { ln.style.strokeDashoffset = "0"; });
+    o.wrap.getBoundingClientRect();
+    var removed = false;
+    animate(o.lines, "reveal", function () { if (!removed) { removed = true; remove(o.wrap); } });
   }
 
-  /* ---- Leave: strokes sweep in to cover, then navigate ---- */
+  /* ---- Leave ---- */
   function isProjectLink(a) {
     if (!a) return false;
     var href = a.getAttribute("href") || "";
@@ -57,20 +116,16 @@
     if (!a || a.target === "_blank" || !isProjectLink(a)) return;
 
     var href = a.href;
-    if (reduceMotion) return; // normal navigation
+    if (reduceMotion) return;
 
     e.preventDefault();
     try { sessionStorage.setItem("pageWipe", "1"); } catch (err) {}
 
-    var w = makeWipe();
-    w.getBoundingClientRect();
-    w.classList.add("is-covering");
-
+    var o = buildOverlay();
     var navigated = false;
     function go() { if (!navigated) { navigated = true; window.location.href = href; } }
-    var last = w.lastElementChild; // last stroke finishes last (has largest delay)
-    if (last) last.addEventListener("transitionend", go, { once: true });
-    setTimeout(go, 850); // fallback
+    animate(o.lines, "cover", go);
+    setTimeout(go, 1200); // hard fallback
   }
 
   document.addEventListener("click", onClick);
