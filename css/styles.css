@@ -105,17 +105,6 @@ html.theme-dark .theme-toggle .icon-moon { display: none; }
 html.theme-dark .theme-toggle .icon-sun { display: block; }
 @media (max-width: 720px) { .theme-toggle { top: 12px; right: 12px; width: 40px; height: 40px; } }
 
-/* ---------------- Page transition (blue fill on project click) ---------------- */
-/* Diagonal paint-stroke page transition: full-height slabs, skewed,
-   hand-painted diagonal brushstrokes drawn one after another (SVG stroke). */
-.page-wipe {
-  position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden;
-}
-.page-wipe__svg { width: 100%; height: 100%; display: block; }
-@media (prefers-reduced-motion: reduce) {
-  .page-wipe { display: none !important; }
-}
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: reduce) {
