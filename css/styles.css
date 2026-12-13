@@ -107,17 +107,17 @@ html.theme-dark .theme-toggle .icon-sun { display: block; }
 
 /* ---------------- Page transition (blue fill on project click) ---------------- */
 /* Diagonal paint-stroke page transition: full-height slabs, skewed,
-   clean blue lines that DRAW across (width 0->100%) to cover, line by line. */
+   clean blue vertical lines that DRAW downward (height 0->100%), column by column. */
 .page-wipe {
   position: fixed; inset: 0; z-index: 3000; pointer-events: none; overflow: hidden;
 }
 .page-wipe__line {
-  position: absolute; left: 0; width: 0%;
+  position: absolute; top: 0; height: 0%;
   background: var(--grad);
-  /* soft feathered leading edge = slight "brush tip" texture */
-  -webkit-mask-image: linear-gradient(90deg, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
-          mask-image: linear-gradient(90deg, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
-  will-change: width;
+  /* soft feathered leading (bottom) edge = slight "brush tip" texture */
+  -webkit-mask-image: linear-gradient(180deg, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 94%, rgba(0,0,0,.35) 99%, transparent 100%);
+  will-change: height;
 }
 @media (prefers-reduced-motion: reduce) {
   .page-wipe { display: none !important; }
