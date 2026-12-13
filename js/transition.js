@@ -27,13 +27,23 @@
     svg.setAttribute("viewBox", "0 0 " + VW + " " + VH);
     svg.setAttribute("preserveAspectRatio", "none");
 
-    // gradient in the site blue/green
+    // Resolve the site's blue/green from CSS variables (SVG <stop> can't read
+    // var() reliably, so inline concrete colors instead).
+    var cs = getComputedStyle(document.documentElement);
+    function cv(name, fallback) {
+      var v = cs.getPropertyValue(name).trim();
+      return v || fallback;
+    }
+    var cA = cv("--blue", "#1a73e8");
+    var cB = cv("--sky", "#4a94ec");
+    var cC = cv("--green", "#1aa06a");
+
     var defs = document.createElementNS(SVGNS, "defs");
     defs.innerHTML =
       '<linearGradient id="pwGrad" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" class="pw-stop-a"/>' +
-      '<stop offset="0.55" class="pw-stop-b"/>' +
-      '<stop offset="1" class="pw-stop-c"/></linearGradient>' +
+      '<stop offset="0" stop-color="' + cA + '"/>' +
+      '<stop offset="0.55" stop-color="' + cB + '"/>' +
+      '<stop offset="1" stop-color="' + cC + '"/></linearGradient>' +
       // soft/feathered brush tip so the leading edge looks slightly textured
       '<filter id="pwTip" x="-5%" y="-5%" width="110%" height="110%">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.9 0.12" numOctaves="1" seed="7" result="n"/>' +
