@@ -55,10 +55,13 @@
     for (var i = 0; i < COUNT; i++) {
       // march left -> right; start a bit off the left so edge is covered
       var x = (-0.3 + i) * (W / COUNT) + (W / COUNT) * 0.5;
+      // alternate the diagonal direction each stroke: down-right, then down-left...
+      var dir = (i % 2 === 0) ? 1 : -1;
+      var topX = x - slant * dir;
+      var botX = x + slant * dir;
       var p = document.createElementNS(SVGNS, "path");
-      // from top (x - slant) down to bottom (x + slant): a diagonal stroke
-      p.setAttribute("d", "M " + (x - slant).toFixed(1) + " " + (-sw * 0.6).toFixed(1) +
-                          " L " + (x + slant).toFixed(1) + " " + (H + sw * 0.6).toFixed(1));
+      p.setAttribute("d", "M " + topX.toFixed(1) + " " + (-sw * 0.6).toFixed(1) +
+                          " L " + botX.toFixed(1) + " " + (H + sw * 0.6).toFixed(1));
       p.setAttribute("stroke", "url(#pwGrad)");
       p.setAttribute("stroke-width", sw.toFixed(1));
       p.setAttribute("stroke-linecap", "round");
