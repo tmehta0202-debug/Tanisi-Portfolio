@@ -105,6 +105,33 @@ html.theme-dark .theme-toggle .icon-moon { display: none; }
 html.theme-dark .theme-toggle .icon-sun { display: block; }
 @media (max-width: 720px) { .theme-toggle { top: 12px; right: 12px; width: 40px; height: 40px; } }
 
+/* ---------------- Page transition (blue fill on project click) ---------------- */
+.page-wipe {
+  position: fixed; z-index: 3000; pointer-events: none;
+  top: var(--wipe-y, 50%); left: var(--wipe-x, 50%);
+  width: 0; height: 0; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--grad);
+  opacity: 0;
+}
+/* expanding circle that covers the viewport from the click point */
+.page-wipe.is-covering {
+  width: calc(2.6 * max(100vw, 100vh));
+  height: calc(2.6 * max(100vw, 100vh));
+  opacity: 1;
+  transition: width .5s cubic-bezier(.7,0,.3,1), height .5s cubic-bezier(.7,0,.3,1), opacity .5s ease;
+}
+/* on the new page: start fully covered, then fade away */
+.page-wipe.is-revealing {
+  width: calc(2.6 * max(100vw, 100vh));
+  height: calc(2.6 * max(100vw, 100vh));
+  opacity: 0;
+  transition: opacity .55s ease .05s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe { display: none !important; }
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 @media (prefers-reduced-motion: reduce) {
