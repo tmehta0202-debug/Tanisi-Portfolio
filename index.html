@@ -169,40 +169,17 @@
         <p class="section__kicker reveal">02 / Skills</p>
         <h2 class="section__title reveal">Stuff I know my way around.</h2>
 
-        <p class="section__intro reveal">A few things that fit together in how I work.</p>
+        <p class="section__intro reveal">
+          Everything I work with, as one puzzle. Drag a piece out and drop it back to snap it in.
+          <button type="button" class="puzzle__shuffle" id="puzzleShuffle">Shuffle</button>
+        </p>
 
         <!-- ===== PUZZLE SKILLS START (self-contained; remove this block to revert) ===== -->
-        <div class="puzzle reveal" aria-label="Skills">
-          <div class="puzzle__group">
-            <p class="puzzle__cat">Design</p>
-            <div class="puzzle__grid">
-              <span class="piece">Interaction Design</span>
-              <span class="piece">UI / UX Design</span>
-              <span class="piece">Prototyping</span>
-              <span class="piece">Wireframing</span>
-              <span class="piece">Auto Layout</span>
-              <span class="piece">User Research</span>
-              <span class="piece">Accessibility</span>
-            </div>
-          </div>
-          <div class="puzzle__group">
-            <p class="puzzle__cat">Development</p>
-            <div class="puzzle__grid">
-              <span class="piece">Python</span>
-              <span class="piece">Java</span>
-              <span class="piece">GameMaker (GML)</span>
-              <span class="piece">HTML / CSS / JS <em>(AI-assisted)</em></span>
-            </div>
-          </div>
-          <div class="puzzle__group">
-            <p class="puzzle__cat">Tools</p>
-            <div class="puzzle__grid">
-              <span class="piece">Figma</span>
-              <span class="piece">Git &amp; GitHub</span>
-              <span class="piece">Kiro</span>
-              <span class="piece">Claude</span>
-            </div>
-          </div>
+        <div class="puzzle reveal" id="puzzle"
+             data-cols="5" data-rows="3"
+             data-skills="Interaction Design|UI / UX Design|Prototyping|Wireframing|Auto Layout|User Research|Accessibility|Python|Java|GameMaker (GML)|HTML/CSS/JS|Figma|Git &amp; GitHub|Kiro|Claude"
+             aria-label="Skills puzzle">
+          <p class="puzzle__fallback">Interaction Design · UI/UX Design · Prototyping · Wireframing · Auto Layout · User Research · Accessibility · Python · Java · GameMaker (GML) · HTML/CSS/JS · Figma · Git &amp; GitHub · Kiro · Claude</p>
         </div>
         <!-- ===== PUZZLE SKILLS END ===== -->
       </div>
@@ -277,5 +254,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/puzzle.js" defer></script>
 </body>
 </html>

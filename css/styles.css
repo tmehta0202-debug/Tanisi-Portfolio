@@ -1860,47 +1860,54 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 .cs2d2__topics { margin-top: 2px; }
 
 /* ===== PUZZLE SKILLS START (self-contained; delete this block to revert) ===== */
-.puzzle { display: flex; flex-direction: column; gap: 30px; margin-top: 24px; }
-.puzzle__cat {
-  font-family: var(--font-disp); font-weight: 600; font-size: .78rem; letter-spacing: .12em;
-  text-transform: uppercase; color: #2f6fb3; margin-bottom: 14px;
+.puzzle { margin-top: 24px; }
+.puzzle__fallback { color: var(--ink-2); font-size: .95rem; line-height: 1.7; }
+.puzzle__shuffle {
+  margin-left: 12px; font: inherit; font-weight: 600; font-size: .82rem; cursor: pointer;
+  color: #2f6fb3; background: #eaf4ff; border: 1.5px solid #bcd8f2; border-radius: var(--r-pill);
+  padding: 5px 14px; transition: background .15s ease, border-color .15s ease;
 }
-.puzzle__grid { display: flex; flex-wrap: wrap; gap: 10px 14px; }
-/* each skill = a jigsaw piece: rounded tile with a knob (tab) and a notch */
-.piece {
-  position: relative; display: inline-flex; align-items: center; justify-content: center;
-  padding: 16px 24px; min-height: 58px;
-  font-weight: 600; font-size: .95rem; color: #16314b; line-height: 1.2;
-  background: #e8f2fd; border: 1.5px solid #bcd8f2; border-radius: 12px;
-  transition: transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+.puzzle__shuffle:hover { background: #d8ecff; border-color: #9cc4ee; }
+html.theme-dark .puzzle__shuffle { color: #8cc0ff; background: #1c2d40; border-color: #27384a; }
+
+/* interactive jigsaw board */
+.pz__board { position: relative; width: 100%; margin: 0 auto; }
+.pz__board:empty { display: none; }
+.pz__piece {
+  position: absolute; display: grid; place-items: center;
+  cursor: grab; touch-action: none; user-select: none;
+  transition: left .28s cubic-bezier(.34,1.3,.64,1), top .28s cubic-bezier(.34,1.3,.64,1), filter .15s ease;
 }
-.piece em { font-style: normal; color: #4a94ec; font-weight: 600; }
-/* alternate light-blue shades so pieces read as distinct tiles */
-.piece:nth-child(3n+1) { background: #eaf4ff; }
-.piece:nth-child(3n+2) { background: #ddecfb; }
-.piece:nth-child(3n)   { background: #d3e6fa; }
-/* the knob (right tab) and notch (left) that make it look interlocking */
-.piece::before, .piece::after {
-  content: ""; position: absolute; top: 50%; transform: translateY(-50%);
-  width: 14px; height: 14px; border-radius: 50%;
-  background: inherit; border: 1.5px solid #bcd8f2;
+.pz__piece.is-dragging { cursor: grabbing; transition: none; z-index: 20; filter: drop-shadow(0 12px 22px rgba(26,115,232,.3)); }
+.pz__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.pz__fill { stroke: #9cc4ee; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+/* alternate light-blue fills so pieces read distinctly */
+.pz__piece:nth-child(4n+1) .pz__fill { fill: #eaf4ff; }
+.pz__piece:nth-child(4n+2) .pz__fill { fill: #ddecfb; }
+.pz__piece:nth-child(4n+3) .pz__fill { fill: #d3e6fa; }
+.pz__piece:nth-child(4n)   .pz__fill { fill: #e4f0fe; }
+.pz__piece:hover .pz__fill { fill: #cfe4fb; }
+.pz__label {
+  position: relative; z-index: 1; text-align: center; padding: 0 14%;
+  font-weight: 600; font-size: clamp(.7rem, 1vw, .9rem); line-height: 1.15; color: #16314b;
+  pointer-events: none;
 }
-.piece::after  { right: -8px; }   /* knob sticking out */
-.piece::before { left: -8px; background: var(--surface); border-color: transparent; } /* notch (cut-in) */
-.piece:last-child::after { display: none; }  /* no dangling knob at a row's natural end */
-.piece:hover {
-  transform: translateY(-3px) rotate(-1deg);
-  background: #cfe4fb; border-color: #9cc4ee;
-  box-shadow: 0 8px 20px rgba(26,115,232,.18);
+.puzzle.is-solved .pz__fill { stroke: #6aa8e6; }
+/* dark mode */
+html.theme-dark .pz__fill { stroke: #3f72b0; }
+html.theme-dark .pz__piece:nth-child(4n+1) .pz__fill { fill: #1c2d40; }
+html.theme-dark .pz__piece:nth-child(4n+2) .pz__fill { fill: #1a2838; }
+html.theme-dark .pz__piece:nth-child(4n+3) .pz__fill { fill: #203349; }
+html.theme-dark .pz__piece:nth-child(4n)   .pz__fill { fill: #1e3045; }
+html.theme-dark .pz__piece:hover .pz__fill { fill: #24384f; }
+html.theme-dark .pz__label { color: #eaf3ff; }
+
+/* small screens: static, non-interactive, simple readable stack */
+@media (max-width: 720px) {
+  .pz__board { height: auto !important; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pz__piece { position: static !important; width: auto !important; height: auto !important; cursor: default; }
+  .pz__svg { display: none; }
+  .pz__label { padding: 12px 16px; background: #eaf4ff; border: 1.5px solid #bcd8f2; border-radius: 12px; }
+  html.theme-dark .pz__label { background: #1c2d40; border-color: #27384a; }
 }
-@media (prefers-reduced-motion: reduce) { .piece:hover { transform: none; } }
-html.theme-dark .puzzle__cat { color: #8cc0ff; }
-html.theme-dark .piece { color: #eaf3ff; background: #1b2a3b; border-color: #27384a; }
-html.theme-dark .piece:nth-child(3n+1) { background: #1c2d40; }
-html.theme-dark .piece:nth-child(3n+2) { background: #1a2838; }
-html.theme-dark .piece:nth-child(3n)   { background: #203349; }
-html.theme-dark .piece::after { border-color: #27384a; }
-html.theme-dark .piece::before { background: var(--bg); }
-html.theme-dark .piece em { color: #7fb6f3; }
-html.theme-dark .piece:hover { background: #24384f; border-color: #3f72b0; }
 /* ===== PUZZLE SKILLS END ===== */
