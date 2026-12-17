@@ -1870,8 +1870,8 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 .puzzle__shuffle:hover { background: #d8ecff; border-color: #9cc4ee; }
 html.theme-dark .puzzle__shuffle { color: #8cc0ff; background: #1c2d40; border-color: #27384a; }
 
-/* interactive jigsaw board */
-.pz__board { position: relative; width: 100%; margin: 0 auto; }
+/* interactive jigsaw board (capped so pieces stay small) */
+.pz__board { position: relative; width: 100%; max-width: 720px; margin: 0; }
 .pz__board:empty { display: none; }
 .pz__piece {
   position: absolute; display: grid; place-items: center;
@@ -1888,9 +1888,9 @@ html.theme-dark .puzzle__shuffle { color: #8cc0ff; background: #1c2d40; border-c
 .pz__piece:nth-child(4n)   .pz__fill { fill: #e4f0fe; }
 .pz__piece:hover .pz__fill { fill: #cfe4fb; }
 .pz__label {
-  position: relative; z-index: 1; text-align: center; padding: 0 14%;
-  font-weight: 600; font-size: clamp(.7rem, 1vw, .9rem); line-height: 1.15; color: #16314b;
-  pointer-events: none;
+  position: relative; z-index: 1; text-align: center; padding: 0 20%;
+  font-weight: 600; font-size: clamp(.62rem, .8vw, .78rem); line-height: 1.1; color: #16314b;
+  letter-spacing: -.01em; pointer-events: none; overflow-wrap: anywhere;
 }
 .puzzle.is-solved .pz__fill { stroke: #6aa8e6; }
 /* dark mode */

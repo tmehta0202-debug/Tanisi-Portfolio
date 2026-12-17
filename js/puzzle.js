@@ -188,11 +188,15 @@
   }
 
   function shuffle() {
-    var order = pieces.map(function (_, i) { return i; });
-    for (var i = order.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
-    }
+    var order, tries = 0;
+    do {
+      order = pieces.map(function (_, i) { return i; });
+      for (var i = order.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+      }
+      tries++;
+    } while (tries < 8 && order.every(function (v, i) { return v === i; })); // avoid accidentally-solved
     pieces.forEach(function (el, i) { el.dataset.at = order[i]; placeAt(el, order[i]); });
     checkSolved();
   }
@@ -203,16 +207,15 @@
   }
 
   build();
+  if (!isTouch) shuffle();   // start scrambled on desktop; mobile shows the readable static stack
   checkSolved();
 
   var btn = document.getElementById("puzzleShuffle");
   if (btn) {
     if (isTouch) { btn.style.display = "none"; }
-    var shuffled = false;
+    btn.textContent = "Shuffle";
     btn.addEventListener("click", function () {
-      shuffled = !shuffled;
-      if (shuffled) { shuffle(); btn.textContent = "Reset"; }
-      else { assemble(); btn.textContent = "Shuffle"; }
+      shuffle();
     });
   }
 
