@@ -1961,3 +1961,49 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* Keep supporting text tight so the section stays short. */
 .cs2u__steptext > p, .cs2u__steptext > div { margin-top: 0; }
 .cs2d2__topics { margin-top: 2px; }
+
+/* ===== PUZZLE SKILLS START (self-contained; delete this block to revert) ===== */
+.puzzle { display: flex; flex-direction: column; gap: 30px; margin-top: 24px; }
+.puzzle__cat {
+  font-family: var(--font-disp); font-weight: 600; font-size: .78rem; letter-spacing: .12em;
+  text-transform: uppercase; color: #2f6fb3; margin-bottom: 14px;
+}
+.puzzle__grid { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+/* each skill = a jigsaw piece: rounded tile with a knob (tab) and a notch */
+.piece {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 16px 24px; min-height: 58px;
+  font-weight: 600; font-size: .95rem; color: #16314b; line-height: 1.2;
+  background: #e8f2fd; border: 1.5px solid #bcd8f2; border-radius: 12px;
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.piece em { font-style: normal; color: #4a94ec; font-weight: 600; }
+/* alternate light-blue shades so pieces read as distinct tiles */
+.piece:nth-child(3n+1) { background: #eaf4ff; }
+.piece:nth-child(3n+2) { background: #ddecfb; }
+.piece:nth-child(3n)   { background: #d3e6fa; }
+/* the knob (right tab) and notch (left) that make it look interlocking */
+.piece::before, .piece::after {
+  content: ""; position: absolute; top: 50%; transform: translateY(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: inherit; border: 1.5px solid #bcd8f2;
+}
+.piece::after  { right: -8px; }   /* knob sticking out */
+.piece::before { left: -8px; background: var(--surface); border-color: transparent; } /* notch (cut-in) */
+.piece:last-child::after { display: none; }  /* no dangling knob at a row's natural end */
+.piece:hover {
+  transform: translateY(-3px) rotate(-1deg);
+  background: #cfe4fb; border-color: #9cc4ee;
+  box-shadow: 0 8px 20px rgba(26,115,232,.18);
+}
+@media (prefers-reduced-motion: reduce) { .piece:hover { transform: none; } }
+html.theme-dark .puzzle__cat { color: #8cc0ff; }
+html.theme-dark .piece { color: #eaf3ff; background: #1b2a3b; border-color: #27384a; }
+html.theme-dark .piece:nth-child(3n+1) { background: #1c2d40; }
+html.theme-dark .piece:nth-child(3n+2) { background: #1a2838; }
+html.theme-dark .piece:nth-child(3n)   { background: #203349; }
+html.theme-dark .piece::after { border-color: #27384a; }
+html.theme-dark .piece::before { background: var(--bg); }
+html.theme-dark .piece em { color: #7fb6f3; }
+html.theme-dark .piece:hover { background: #24384f; border-color: #3f72b0; }
+/* ===== PUZZLE SKILLS END ===== */
