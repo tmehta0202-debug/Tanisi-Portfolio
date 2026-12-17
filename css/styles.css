@@ -226,7 +226,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* Hero: centered text column, photo as an offset accent, soft pastel orbs */
 .hero { padding: 96px 0 72px; }
 .hero__inner--center {
-  display: block; text-align: center; max-width: 680px; position: relative; z-index: 2;
+  display: block; text-align: center; max-width: 560px; position: relative; z-index: 2;
 }
 .hero__inner--center .hero__lede { margin-left: auto; margin-right: auto; }
 .hero__inner--center .hero__cta { justify-content: center; margin-bottom: 0; }
@@ -306,15 +306,15 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 @media (max-width: 1040px) { .note--hero { left: 0; top: -52px; } }
 @media (max-width: 940px) { .note--hero { display: none; } }
 
-/* photo sits in the right-side whitespace, clear of the centered text column */
-.hero__portrait { position: absolute; top: 50%; right: clamp(16px, 5vw, 90px); transform: translateY(-50%); z-index: 1; }
+/* photo pinned to the far-right gutter, clear of the 560px centered column */
+.hero__portrait { position: absolute; top: 50%; right: clamp(20px, 3vw, 48px); transform: translateY(-50%); z-index: 1; }
 .portrait {
-  position: relative; width: clamp(150px, 14vw, 200px); aspect-ratio: 4/5; border-radius: var(--r-md);
+  position: relative; width: clamp(150px, 13vw, 185px); aspect-ratio: 4/5; border-radius: var(--r-md);
   background: var(--tint-pink); box-shadow: var(--shadow-2); overflow: hidden;
   display: grid; place-items: center; border: 7px solid #fff;
 }
-/* only float the photo when there's genuine room beside a 760px column (~1200px+) */
-@media (max-width: 1200px) {
+/* below ~1180px there isn't room beside the column → drop the photo under the text, centered */
+@media (max-width: 1180px) {
   .hero__portrait { position: static; transform: none; margin: 40px auto 0; width: max-content; }
   .portrait { width: clamp(200px, 60vw, 260px); }
 }
