@@ -108,10 +108,10 @@
   var typeEl = document.getElementById("typeText");
   if (typeEl) {
     var phrases = [
-      "design meets technology.",
-      "code turns into product.",
-      "research shapes the design.",
-      "good ideas become prototypes."
+      "interfaces people actually get.",
+      "things I wish already existed.",
+      "rough ideas into real prototypes.",
+      "where design meets code."
     ];
     var prefersReduced =
       window.matchMedia &&
@@ -440,6 +440,22 @@
         });
       }, { threshold: 0 }).observe(hero);
     }
+  }
+
+  /* ---- Featured IGNITE section: play video on hover, pause on leave ---- */
+  var featVideos = Array.prototype.slice.call(document.querySelectorAll(".feat[data-video] .feat__video"));
+  var finePointerV = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (featVideos.length && finePointerV) {
+    featVideos.forEach(function (v) {
+      var host = v.closest(".feat");
+      if (!host) return;
+      host.addEventListener("mouseenter", function () {
+        try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {}
+      });
+      host.addEventListener("mouseleave", function () {
+        try { v.pause(); } catch (e) {}
+      });
+    });
   }
 })();
 
