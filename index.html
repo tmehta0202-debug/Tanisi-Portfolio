@@ -169,19 +169,38 @@
         <p class="section__kicker reveal">02 / Skills</p>
         <h2 class="section__title reveal">Stuff I know my way around.</h2>
 
-        <p class="section__intro reveal">
-          Everything I work with, as one puzzle. Drag the pieces to put it together.
-          <button type="button" class="puzzle__shuffle" id="puzzleShuffle">Shuffle</button>
-        </p>
+        <div class="skills reveal" id="skills2">
+          <div class="skills__tabs" role="tablist" aria-label="Skill categories">
+            <button class="skills__tab is-active" role="tab" aria-selected="true" aria-controls="skillpanel-design" id="skilltab-design">Design</button>
+            <button class="skills__tab" role="tab" aria-selected="false" aria-controls="skillpanel-dev" id="skilltab-dev">Development</button>
+            <button class="skills__tab" role="tab" aria-selected="false" aria-controls="skillpanel-tools" id="skilltab-tools">Tools</button>
+            <span class="skills__tabline" id="skillsTabline" aria-hidden="true"></span>
+          </div>
 
-        <!-- ===== PUZZLE SKILLS START (self-contained; remove this block to revert) ===== -->
-        <div class="puzzle reveal" id="puzzle"
-             data-cols="5" data-rows="3"
-             data-skills="Interaction Design|UI / UX Design|Prototyping|Wireframing|Auto Layout|User Research|Accessibility|Python|Java|GameMaker (GML)|HTML/CSS/JS|Figma|Git &amp; GitHub|Kiro|Claude"
-             aria-label="Skills puzzle">
-          <p class="puzzle__fallback">Interaction Design · UI/UX Design · Prototyping · Wireframing · Auto Layout · User Research · Accessibility · Python · Java · GameMaker (GML) · HTML/CSS/JS · Figma · Git &amp; GitHub · Kiro · Claude</p>
+          <div class="skills__panels">
+            <ul class="skills__panel is-active chips" role="tabpanel" id="skillpanel-design" aria-labelledby="skilltab-design">
+              <li>Interaction Design</li>
+              <li>UI/UX Design</li>
+              <li>Prototyping</li>
+              <li>Wireframing</li>
+              <li>Auto Layout</li>
+              <li>User Research</li>
+              <li>Accessibility</li>
+            </ul>
+            <ul class="skills__panel chips" role="tabpanel" id="skillpanel-dev" aria-labelledby="skilltab-dev" hidden>
+              <li>Python</li>
+              <li>Java</li>
+              <li>GameMaker (GML)</li>
+              <li>HTML / CSS / JS <span class="chip-note">(AI-assisted)</span></li>
+            </ul>
+            <ul class="skills__panel chips" role="tabpanel" id="skillpanel-tools" aria-labelledby="skilltab-tools" hidden>
+              <li>Figma</li>
+              <li>Git &amp; GitHub</li>
+              <li>Kiro</li>
+              <li>Claude</li>
+            </ul>
+          </div>
         </div>
-        <!-- ===== PUZZLE SKILLS END ===== -->
       </div>
     </section>
 
@@ -254,6 +273,5 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/puzzle.js" defer></script>
 </body>
 </html>
