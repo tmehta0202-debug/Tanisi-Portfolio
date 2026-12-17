@@ -226,7 +226,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* Hero: centered text column, photo as an offset accent, soft pastel orbs */
 .hero { padding: 96px 0 72px; }
 .hero__inner--center {
-  display: block; text-align: center; max-width: 760px; position: relative; z-index: 2;
+  display: block; text-align: center; max-width: 680px; position: relative; z-index: 2;
 }
 .hero__inner--center .hero__lede { margin-left: auto; margin-right: auto; }
 .hero__inner--center .hero__cta { justify-content: center; margin-bottom: 0; }
@@ -306,20 +306,20 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 @media (max-width: 1040px) { .note--hero { left: 0; top: -52px; } }
 @media (max-width: 940px) { .note--hero { display: none; } }
 
-/* photo floated off to the right as an accent, overlapping the centered text area */
-.hero__portrait { position: absolute; top: 50%; right: clamp(8px, 4vw, 70px); transform: translateY(-50%); z-index: 1; }
+/* photo sits in the right-side whitespace, clear of the centered text column */
+.hero__portrait { position: absolute; top: 50%; right: clamp(16px, 5vw, 90px); transform: translateY(-50%); z-index: 1; }
 .portrait {
-  position: relative; width: clamp(150px, 15vw, 210px); aspect-ratio: 4/5; border-radius: var(--r-md);
+  position: relative; width: clamp(150px, 14vw, 200px); aspect-ratio: 4/5; border-radius: var(--r-md);
   background: var(--tint-pink); box-shadow: var(--shadow-2); overflow: hidden;
   display: grid; place-items: center; border: 7px solid #fff;
 }
-.portrait--tilt { transform: rotate(-4deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
-.hero__portrait:hover .portrait--tilt { transform: rotate(0deg) scale(1.02); }
-/* on narrower screens the floated photo would collide with text → drop it below, centered */
-@media (max-width: 1080px) {
+/* only float the photo when there's genuine room beside a 760px column (~1200px+) */
+@media (max-width: 1200px) {
   .hero__portrait { position: static; transform: none; margin: 40px auto 0; width: max-content; }
   .portrait { width: clamp(200px, 60vw, 260px); }
 }
+.portrait--tilt { transform: rotate(-4deg); transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+.hero__portrait:hover .portrait--tilt { transform: rotate(0deg) scale(1.02); }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .portrait__mono { display: none; font-family: var(--font-disp); font-weight: 700; font-size: 5rem; color: var(--pink-deep); }
 .portrait--empty .portrait__mono { display: block; }
