@@ -60,25 +60,24 @@
 
     <!-- ============ 1. HERO / LANDING ============ -->
     <section class="hero" id="hero">
-      <!-- scattered pastel doodle icons (decorative) -->
-      <!-- soft pastel circles in the background (mature, quirky) -->
-      <div class="hero__doodles" aria-hidden="true">
-        <span class="orb orb--pink"></span>
-        <span class="orb orb--blue"></span>
-        <span class="orb orb--green"></span>
-        <span class="orb orb--lav"></span>
-        <span class="orb orb--yellow"></span>
-        <span class="orb orb--ring"></span>
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+        <canvas class="hero__particles" id="heroParticles"></canvas>
       </div>
 
-      <div class="hero__inner hero__inner--center">
+      <div class="hero__inner">
         <div class="hero__text reveal">
           <p class="hero__eyebrow">Computational Media · Georgia Tech</p>
-          <h1 class="hero__title" id="heroTitle">Hi, I'm <span class="grad">Tanisi</span>.</h1>
-          <p class="hero__typeline">I design and build <span class="type" aria-live="polite"><span class="type__text" id="typeText">interfaces people actually get.</span><span class="type__caret" aria-hidden="true"></span></span></p>
+          <h1 class="hero__title" id="heroTitle">
+            <span class="magnetic-line" data-magnetic>Hey, I'm <span class="grad">Tanisi</span>!</span>
+          </h1>
+          <p class="hero__typeline">I like working where <span class="type" aria-live="polite"><span class="type__text" id="typeText">design meets technology.</span><span class="type__caret" aria-hidden="true"></span></span></p>
           <p class="hero__lede">
-            A student who likes taking something clunky, figuring out why it's clunky, and building a
-            version that actually works for the people using it. Equal parts design and code.
+            I study Computational Media at Georgia Tech, which is sort of half computer science and
+            half design. I like taking something that feels clunky, figuring out why, and building a
+            version that actually works for the people using it.
           </p>
           <div class="hero__cta">
             <a href="#projects" class="btn btn--primary">See my projects</a>
@@ -86,87 +85,81 @@
           </div>
         </div>
 
-      </div>
-
-      <!-- photo offset to the side as an accent (direct hero child so it pins to the viewport gutter) -->
-      <div class="hero__portrait reveal">
-        <div class="portrait portrait--tilt">
-          <img src="images/tanisi.jpg" alt="Portrait of Tanisi Mehta"
-               onerror="this.style.display='none';this.parentElement.classList.add('portrait--empty')" />
-          <span class="portrait__mono" aria-hidden="true">TM</span>
+        <div class="hero__portrait reveal">
+          <div class="portrait">
+            <img src="images/tanisi.jpg" alt="Portrait of Tanisi Mehta"
+                 onerror="this.style.display='none';this.parentElement.classList.add('portrait--empty')" />
+            <span class="portrait__mono" aria-hidden="true">TM</span>
+          </div>
+          <div class="portrait__badge"><span class="dot">●</span> Open to internships</div>
         </div>
-        <div class="portrait__badge"><span class="dot">●</span> Open to internships</div>
-        <span class="portrait__tape portrait__tape--tl" aria-hidden="true"></span>
       </div>
-
-      <a class="hero__scroll" href="#projects" aria-label="Scroll to projects">
-        <span class="hero__scroll-txt">scroll</span>
-        <span class="hero__scroll-arrow" aria-hidden="true"></span>
-      </a>
     </section>
 
-    <!-- ============ 2. FEATURED PROJECTS (stacked editorial) ============ -->
-    <section class="section-reveal" id="projects">
-      <div class="wrap feat__head">
-        <p class="section__kicker reveal">Selected Work</p>
-        <h2 class="section__title reveal">Three I like talking about.</h2>
+    <!-- ============ 2. FEATURED PROJECTS ============ -->
+    <section class="section section-reveal" id="projects">
+      <div class="wrap">
+        <p class="section__kicker reveal">01 / Featured Projects</p>
+        <h2 class="section__title reveal">A few things I've made.</h2>
         <p class="section__intro reveal">
-          Each one taught me something I didn't expect going in. Open any for the full story.
+          These are the three I like talking about most. Each one taught me something I didn't expect
+          going in. Click into any of them for the longer version.
         </p>
-      </div>
 
-      <!-- 01 · IGNITE Portal (blue) -->
-      <a class="feat feat--blue reveal" href="projects/gt-ignite.html" data-paint="blue" data-video>
-        <div class="feat__inner">
-          <div class="feat__media">
-            <video class="feat__video" muted loop playsinline preload="metadata" poster="images/Ignition-Solution.png" aria-label="IGNITE Portal demo">
-              <source src="images/Website-Demo.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="feat__text">
-            <span class="feat__num">01</span>
-            <span class="feat__cat">Product · UX · Team</span>
-            <h3 class="feat__title">IGNITE Portal</h3>
-            <p class="feat__desc">Student organization portal redesign improving information access and engagement.</p>
-            <span class="feat__link">Read the case study <span aria-hidden="true">→</span></span>
-          </div>
+        <div class="tiles tiles--featured">
+
+          <!-- Gather -->
+          <article class="tile reveal">
+            <div class="tile__media tile__media--contain">
+              <span class="tile__tag tile__tag--star">★ Featured</span>
+              <img src="images/Gather-Icon-2.png" alt="Gather project icon" loading="lazy" />
+            </div>
+            <div class="tile__body">
+              <h3 class="tile__title">Gather</h3>
+              <p class="tile__meta">Visual reference discovery · Figma concept · September - November 2026</p>
+              <div class="tile__cta">
+                <a class="tile__btn" href="projects/gather.html">Read more →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ignition Portal -->
+          <article class="tile reveal">
+            <div class="tile__media">
+              <span class="tile__tag tile__tag--star">★ Featured</span>
+              <video muted playsinline preload="metadata" aria-label="Ignition Portal onboarding demo preview">
+                <source src="images/Website-Demo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="tile__body">
+              <h3 class="tile__title">Ignition Portal</h3>
+              <p class="tile__meta">Team hackathon project · July 2026</p>
+              <div class="tile__cta">
+                <a class="tile__btn" href="projects/gt-ignite.html">Read more →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- ER FastTrack -->
+          <article class="tile reveal">
+            <div class="tile__media tile__media--contain">
+              <span class="tile__tag tile__tag--star">★ Featured</span>
+              <img src="images/ER-Icon.png" alt="ER FastTrack project icon" loading="lazy" />
+            </div>
+            <div class="tile__body">
+              <h3 class="tile__title">ER FastTrack</h3>
+              <p class="tile__meta">Web app · Healthcare UX · Sept 2026</p>
+              <div class="tile__cta">
+                <a class="tile__btn" href="projects/er-fasttrack.html">Read more →</a>
+              </div>
+            </div>
+          </article>
+
         </div>
-      </a>
 
-      <!-- 02 · Gather (green) -->
-      <a class="feat feat--green feat--flip reveal" href="projects/gather.html" data-paint="green">
-        <div class="feat__inner">
-          <div class="feat__media">
-            <img src="images/Gather-Icon-2.png" alt="Gather visual discovery concept" loading="lazy" />
-          </div>
-          <div class="feat__text">
-            <span class="feat__num">02</span>
-            <span class="feat__cat">AI Concept · Research · UI</span>
-            <h3 class="feat__title">Gather</h3>
-            <p class="feat__desc">AI-powered visual discovery concept developed with Julia Hou, involving research, personas, and interface design.</p>
-            <span class="feat__link">Read the case study <span aria-hidden="true">→</span></span>
-          </div>
+        <div class="section__more reveal">
+          <a href="projects.html" class="btn btn--ghost">See all projects →</a>
         </div>
-      </a>
-
-      <!-- 03 · ER FastTrack (pink) -->
-      <a class="feat feat--pink reveal" href="projects/er-fasttrack.html" data-paint="pink">
-        <div class="feat__inner">
-          <div class="feat__media">
-            <img src="images/ER-Icon.png" alt="ER FastTrack triage interface" loading="lazy" />
-          </div>
-          <div class="feat__text">
-            <span class="feat__num">03</span>
-            <span class="feat__cat">Healthcare UX · Solo build</span>
-            <h3 class="feat__title">ER FastTrack</h3>
-            <p class="feat__desc">Emergency department intake and triage interface informed by research into existing workflows.</p>
-            <span class="feat__link">Read the case study <span aria-hidden="true">→</span></span>
-          </div>
-        </div>
-      </a>
-
-      <div class="wrap section__more reveal">
-        <a href="projects.html" class="btn btn--ghost">See all six projects →</a>
       </div>
     </section>
 
