@@ -403,9 +403,10 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* Gather: show the whole image (laptop + wordmark), nothing cropped */
 .tile--green .tile__media { padding: 14px; }
 .tile--green .tile__media img { object-fit: contain; transform: none; }
-/* IGNITE video: show the WHOLE frame (contain) so the full portal is visible;
-   panel background matches the video chrome so there's no bright letterbox gap */
-.tile--blue .tile__media { padding: 10px; background: #0f1d2e; }
+/* IGNITE video: show the WHOLE frame (contain) so the full portal is visible.
+   Light mode uses the same soft blue tint panel as the other tiles so it
+   doesn't read as a heavy dark box; dark mode keeps a deep panel. */
+.tile--blue .tile__media { padding: 10px; background: var(--tint); }
 .tile--blue .tile__media video { object-fit: contain; object-position: center; height: 100%; }
 html.theme-dark .tile--blue .tile__media { background: #0f1d2e; }
 /* ER: nothing cropped — show the whole screenshot with a tiny inset */
