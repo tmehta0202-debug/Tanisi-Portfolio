@@ -23,8 +23,9 @@
     }
   }
 
-  // Resolve initial theme as early as possible.
-  var initial = stored() || (systemPrefersDark() ? "dark" : "light");
+  // Resolve initial theme as early as possible. Default to dark unless the
+  // visitor has previously chosen a theme.
+  var initial = stored() || "dark";
   apply(initial);
 
   function init() {
