@@ -205,23 +205,25 @@ a { color: inherit; text-decoration: none; }
 .hero__bg, .blob, .hero__particles { display: none !important; }
 html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink); }
 
-.hero { padding: 76px 0 88px; }
+/* generous breathing room inside the hero, but a tighter gap down to Selected Work */
+.hero { padding: 88px 0 40px; }
+.hero + .section { padding-top: 40px; }
 .hero__inner {
   position: relative; z-index: 1; max-width: var(--maxw); margin: 0 auto; padding: 0 24px;
   display: grid; grid-template-columns: 1.2fr .8fr; gap: 56px; align-items: center;
 }
 /* wide single-column hero (no portrait): text uses the full width */
-.hero--wide .hero__inner { display: block; }
-.hero--wide .hero__text { max-width: 900px; }
-.hero--wide .hero__title { max-width: 16ch; }
+.hero--wide .hero__inner { display: block; max-width: 1240px; }
+.hero--wide .hero__text { max-width: 1040px; }
+.hero--wide .hero__title { max-width: 20ch; }
 .hero--wide .hero__lede { max-width: 760px; }
-.hero__eyebrow { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--blue-deep); margin-bottom: 18px; font-family: var(--font-ui); }
-.hero__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(2.6rem, 5.8vw, 4.2rem); line-height: 1.08; letter-spacing: -.01em; margin-bottom: 18px; }
+.hero__eyebrow { font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--blue-deep); margin-bottom: 22px; font-family: var(--font-ui); }
+.hero__title { font-family: var(--font-disp); font-weight: 600; font-size: clamp(2.8rem, 6.2vw, 4.6rem); line-height: 1.08; letter-spacing: -.01em; margin-bottom: 26px; }
 .hero__title .grad { font-style: italic; }
-.hero__typeline { font-family: var(--font-disp); font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--ink-2); margin-bottom: 22px; }
+.hero__typeline { font-family: var(--font-disp); font-size: clamp(1.15rem, 2.1vw, 1.5rem); color: var(--ink-2); margin-bottom: 32px; }
 .hero__lede { font-size: 1.1rem; color: var(--ink-2); max-width: 540px; margin-bottom: 28px; line-height: 1.7; }
 .hero__lede strong { color: var(--ink); font-weight: 600; }
-.hero__cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
 .hero__status { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--ink-2); }
 .hero__status .dot { color: var(--green-deep); font-size: .7em; }
 .hero__stats { list-style: none; display: flex; gap: 34px; flex-wrap: wrap; }
@@ -401,9 +403,11 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* Gather: show the whole image (laptop + wordmark), nothing cropped */
 .tile--green .tile__media { padding: 14px; }
 .tile--green .tile__media img { object-fit: contain; transform: none; }
-/* IGNITE video: cover fills the panel so the black letterbox bar is gone */
-.tile--blue .tile__media { padding: 0; }
-.tile--blue .tile__media video { object-fit: cover; object-position: center top; height: 100%; }
+/* IGNITE video: show the WHOLE frame (contain) so the full portal is visible;
+   panel background matches the video chrome so there's no bright letterbox gap */
+.tile--blue .tile__media { padding: 10px; background: #0f1d2e; }
+.tile--blue .tile__media video { object-fit: contain; object-position: center; height: 100%; }
+html.theme-dark .tile--blue .tile__media { background: #0f1d2e; }
 /* ER: nothing cropped — show the whole screenshot with a tiny inset */
 .tile--pink .tile__media { padding: 10px; }
 .tile--pink .tile__media img { object-fit: contain; }
