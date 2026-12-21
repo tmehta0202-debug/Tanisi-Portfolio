@@ -8,7 +8,7 @@
   <title>ER FastTrack · Tanisi Mehta</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/styles.css" />
   <script src="../js/theme.js"></script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%231a73e8'/><stop offset='1' stop-color='%231aa06a'/></linearGradient></defs><rect width='100' height='100' rx='26' fill='url(%23g)'/><rect x='30' y='29' width='40' height='9' rx='4.5' fill='white'/><rect x='45.5' y='29' width='9' height='42' rx='4.5' fill='white'/></svg>" />
@@ -32,7 +32,7 @@
     </div>
   </header>
 
-  <main id="main" class="detail">
+  <main id="main" class="detail detail--case">
     <div class="wrap">
       <p class="detail__pitch">
         A patient intake and triage-support tool for emergency departments, built around one rule:
@@ -77,6 +77,10 @@
           <strong>65% who overestimate</strong> and <strong>8% who underestimate</strong> how serious
           their condition is. That creates a hard line to walk: software can help staff get better
           information sooner, but it must not make clinical calls it isn't qualified to make.
+        </p>
+        <p class="note note--inline note--right note--blue">
+          <svg class="note__arrow" width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M1 11c9 5 20 5 30 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M24 2l7 9-9 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>I dropped the "rate urgency" idea here — that's a clinical call, not mine to automate</span>
         </p>
         <div class="cs-stats">
           <div class="cs-stat"><div class="cs-stat__num">~65%</div><div class="cs-stat__lbl">of patients overestimate how serious their condition is</div></div>
@@ -124,6 +128,10 @@
           I grounded the design in how triage actually works before building anything, then used
           <strong>Kiro</strong> to move quickly from those decisions to a working, dependency-free
           app, keeping the design choices my own.
+        </p>
+        <p class="note note--inline note--blue">
+          <svg class="note__arrow" width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true"><path d="M33 11c-9 5-20 5-30 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 2L3 11l9 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>fix was making the info more useful to staff, not making the software "smarter"</span>
         </p>
         <ol class="cs-steps">
           <li><h4>Researched real triage protocols</h4><p>Read clinical references including ESI high-risk vital signs and NCBI thresholds, and used them to ground every design decision.</p></li>
