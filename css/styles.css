@@ -1119,6 +1119,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 .hero__title .grad .char {
   background: none;
   -webkit-background-clip: border-box; background-clip: border-box;
+  /* the gradient's exact starting colour */
   -webkit-text-fill-color: var(--blue); color: var(--blue);
 }
 
