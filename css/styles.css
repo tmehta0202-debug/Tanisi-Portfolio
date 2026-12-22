@@ -147,16 +147,14 @@ a { color: inherit; text-decoration: none; }
    NOT also clip — a clipped inline-block wrapper crops the tall ascenders no
    matter how the children are padded. So the wrapper stays a plain passthrough. */
 .hero__title .grad {
-  display: inline; padding: 0; margin: 0; overflow: visible;
-  background: none; -webkit-background-clip: border-box; background-clip: border-box;
-  -webkit-text-fill-color: currentColor; color: transparent;
-}
-/* Before the script runs (touch / reduced-motion, no .char split), the wrapper
-   itself must show the gradient. */
-.hero__title .grad:not(:has(.char)) {
+  /* The gradient wrapper itself carries the clipped gradient in EVERY state
+     (JS-split or not), with generous vertical padding + overflow room so the
+     tall Fraunces italic ascenders are never shaved. When the magnetic script
+     splits it into .char spans, each .char repaints its own gradient on top. */
+  display: inline-block; overflow: visible;
   background: var(--grad); -webkit-background-clip: text; background-clip: text;
-  -webkit-text-fill-color: transparent;
-  display: inline-block; padding: .14em .06em; margin: -.14em -.06em;
+  -webkit-text-fill-color: transparent; color: transparent;
+  padding: .34em .08em .26em; margin: -.34em -.08em -.26em; line-height: 1;
 }
 .underline { position: relative; white-space: nowrap; }
 .underline::after {
