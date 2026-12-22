@@ -1119,7 +1119,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 .hero__title .grad .char {
   background: none;
   -webkit-background-clip: border-box; background-clip: border-box;
-  -webkit-text-fill-color: var(--blue); color: var(--blue);
+  -webkit-text-fill-color: var(--sky); color: var(--sky);
 }
 
 /* ---- Featured tiles: 3-up, a touch larger ---- */
