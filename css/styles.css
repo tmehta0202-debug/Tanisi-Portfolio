@@ -140,12 +140,22 @@ a { color: inherit; text-decoration: none; }
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* italic Fraunces in the hero leans past its box and has tall ascenders;
-   pad the gradient spans on all sides (with matching negative margin so the
-   layout doesn't shift) so background-clip:text never shaves the glyphs */
+/* Hero gradient words: the heading is split into per-letter .char spans by the
+   magnetic script, and each .char carries its own clipped gradient (with vertical
+   padding so tall italic glyphs aren't shaved). The .grad WRAPPER therefore must
+   NOT also clip — a clipped inline-block wrapper crops the tall ascenders no
+   matter how the children are padded. So the wrapper stays a plain passthrough. */
 .hero__title .grad {
-  display: inline-block; padding: .14em .08em; margin: -.14em -.08em;
-  overflow: visible;
+  display: inline; padding: 0; margin: 0; overflow: visible;
+  background: none; -webkit-background-clip: border-box; background-clip: border-box;
+  -webkit-text-fill-color: currentColor; color: transparent;
+}
+/* Before the script runs (touch / reduced-motion, no .char split), the wrapper
+   itself must show the gradient. */
+.hero__title .grad:not(:has(.char)) {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block; padding: .14em .06em; margin: -.14em -.06em;
 }
 .underline { position: relative; white-space: nowrap; }
 .underline::after {
