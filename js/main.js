@@ -271,90 +271,9 @@
   }
 
   /* ---- Magnetic hero headline (per-letter nudge toward the cursor) ---- */
-  var magneticLine = document.querySelector("[data-magnetic]");
-  if (magneticLine && finePointer && !reduceMotion) {
-    // Split visible text into per-character spans, preserving nested markup.
-    (function splitChars(node) {
-      var kids = Array.prototype.slice.call(node.childNodes);
-      kids.forEach(function (child) {
-        if (child.nodeType === 3) {
-          var frag = document.createDocumentFragment();
-          child.nodeValue.split("").forEach(function (ch) {
-            var span = document.createElement("span");
-            span.className = ch === " " ? "char char--space" : "char";
-            span.textContent = ch === " " ? "\u00A0" : ch;
-            frag.appendChild(span);
-          });
-          node.replaceChild(frag, child);
-        } else if (child.nodeType === 1) {
-          splitChars(child);
-        }
-      });
-    })(magneticLine);
-
-    var chars = Array.prototype.slice.call(magneticLine.querySelectorAll(".char"));
-
-    /* Continuous gradient across each gradient word: give every letter the SAME
-       gradient sized to its whole word, with a per-letter background-position so
-       the slices line up into one smooth fade. Recomputed on load + resize so it
-       stays aligned, and it survives the magnetic transform without clipping. */
-    function paintGradientWords() {
-      var words = Array.prototype.slice.call(magneticLine.querySelectorAll(".grad"));
-      words.forEach(function (word) {
-        var letters = Array.prototype.slice.call(word.querySelectorAll(".char"));
-        if (!letters.length) return;
-        var wordBox = word.getBoundingClientRect();
-        var w = wordBox.width;
-        letters.forEach(function (c) {
-          var b = c.getBoundingClientRect();
-          c.style.backgroundImage = "var(--grad)";
-          /* width = whole word (for a continuous horizontal fade); height 200%
-             centered so the gradient paints well above/below the glyph box and
-             tall italic ascenders always sit on painted pixels (no clip). */
-          c.style.backgroundSize = w + "px 200%";
-          c.style.backgroundPositionX = -(b.left - wordBox.left) + "px";
-          c.style.backgroundPositionY = "center";
-          c.style.backgroundRepeat = "no-repeat";
-          c.style.webkitBackgroundClip = "text";
-          c.style.backgroundClip = "text";
-          c.style.webkitTextFillColor = "transparent";
-          c.style.color = "transparent";
-        });
-      });
-    }
-    paintGradientWords();
-    window.addEventListener("resize", paintGradientWords, { passive: true });
-    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(paintGradientWords); }
-
-    var RADIUS = 90;   // px of influence
-    var STRENGTH = 16; // px max nudge
-    var mLast = 0;
-
-    function onHeroMove(e) {
-      var now = Date.now();
-      if (now - mLast < 16) return; // ~60fps throttle
-      mLast = now;
-      chars.forEach(function (c) {
-        var r = c.getBoundingClientRect();
-        var cx = r.left + r.width / 2;
-        var cy = r.top + r.height / 2;
-        var dx = e.clientX - cx;
-        var dy = e.clientY - cy;
-        var dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < RADIUS) {
-          var f = (1 - dist / RADIUS) * STRENGTH;
-          c.style.transform =
-            "translate(" + (-dx / dist * f).toFixed(1) + "px," + (-dy / dist * f).toFixed(1) + "px)";
-        } else {
-          c.style.transform = "";
-        }
-      });
-    }
-    window.addEventListener("mousemove", onHeroMove, { passive: true });
-    magneticLine.addEventListener("mouseleave", function () {
-      chars.forEach(function (c) { c.style.transform = ""; });
-    });
-  }
+  /* Hero headline: magnetic/scatter effect removed. The heading stays static and
+     the gradient words are styled purely in CSS (clip-safe), so nothing splits
+     into per-letter spans and nothing can clip on hover. */
 
   /* ---- Compact skills: tabs with a sliding indicator ---- */
   var skillTabs = Array.prototype.slice.call(document.querySelectorAll(".skills__tab"));
