@@ -140,9 +140,13 @@ a { color: inherit; text-decoration: none; }
   background: var(--grad);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-/* italic Fraunces in the hero leans past its box; give the gradient spans a
-   hair of inline padding so background-clip:text doesn't shave the glyphs */
-.hero__title .grad { display: inline-block; padding: 0 .06em; }
+/* italic Fraunces in the hero leans past its box and has tall ascenders;
+   pad the gradient spans on all sides (with matching negative margin so the
+   layout doesn't shift) so background-clip:text never shaves the glyphs */
+.hero__title .grad {
+  display: inline-block; padding: .14em .08em; margin: -.14em -.08em;
+  overflow: visible;
+}
 .underline { position: relative; white-space: nowrap; }
 .underline::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 10px;
@@ -227,7 +231,7 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
    so nothing clips. */
 .hero__title {
   font-family: "Fraunces", Georgia, "Times New Roman", serif; letter-spacing: -.01em;
-  line-height: 1.18; padding: .08em 0; overflow: visible;
+  line-height: 1.3; padding: .12em 0; overflow: visible;
 }
 .hero__title .grad { font-style: italic; }
 .hero__lede { font-size: 1.1rem; color: var(--ink-2); max-width: 560px; margin-bottom: 30px; }
@@ -1083,7 +1087,8 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
 /* ---- Magnetic headline ---- */
 .magnetic-line { display: inline-block; will-change: transform; }
 .hero__title .char {
-  display: inline-block; will-change: transform;
+  display: inline-block; will-change: transform; overflow: visible;
+  padding: .16em 0 .12em; margin: -.16em 0 -.12em;
   transition: transform .25s cubic-bezier(.22,.61,.36,1);
 }
 .hero__title .char--space { width: .28em; }
