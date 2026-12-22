@@ -1116,10 +1116,12 @@ html.theme-dark .portrait__badge { background: var(--surface); color: var(--ink)
    background-clip:text on a transformed inline-block is what shaved the tall
    italic tops; dropping it here makes clipping impossible while the letters
    scatter. The resting (un-split) word still shows the smooth gradient. */
+/* Each gradient letter gets a slice of the whole-word gradient, set inline by
+   paintGradientWords() in main.js so the fade stays continuous across letters.
+   The generous .char padding (above) means the gradient paint extends past the
+   glyph, so tall italic tops never clip even while the letters scatter. The
+   fallback colour below only shows before the JS paints (it matches the start). */
 .hero__title .grad .char {
-  background: none;
-  -webkit-background-clip: border-box; background-clip: border-box;
-  /* the gradient's exact starting colour */
   -webkit-text-fill-color: var(--blue); color: var(--blue);
 }
 

@@ -293,6 +293,39 @@
     })(magneticLine);
 
     var chars = Array.prototype.slice.call(magneticLine.querySelectorAll(".char"));
+
+    /* Continuous gradient across each gradient word: give every letter the SAME
+       gradient sized to its whole word, with a per-letter background-position so
+       the slices line up into one smooth fade. Recomputed on load + resize so it
+       stays aligned, and it survives the magnetic transform without clipping. */
+    function paintGradientWords() {
+      var words = Array.prototype.slice.call(magneticLine.querySelectorAll(".grad"));
+      words.forEach(function (word) {
+        var letters = Array.prototype.slice.call(word.querySelectorAll(".char"));
+        if (!letters.length) return;
+        var wordBox = word.getBoundingClientRect();
+        var w = wordBox.width;
+        letters.forEach(function (c) {
+          var b = c.getBoundingClientRect();
+          c.style.backgroundImage = "var(--grad)";
+          /* width = whole word (for a continuous horizontal fade); height 200%
+             centered so the gradient paints well above/below the glyph box and
+             tall italic ascenders always sit on painted pixels (no clip). */
+          c.style.backgroundSize = w + "px 200%";
+          c.style.backgroundPositionX = -(b.left - wordBox.left) + "px";
+          c.style.backgroundPositionY = "center";
+          c.style.backgroundRepeat = "no-repeat";
+          c.style.webkitBackgroundClip = "text";
+          c.style.backgroundClip = "text";
+          c.style.webkitTextFillColor = "transparent";
+          c.style.color = "transparent";
+        });
+      });
+    }
+    paintGradientWords();
+    window.addEventListener("resize", paintGradientWords, { passive: true });
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(paintGradientWords); }
+
     var RADIUS = 90;   // px of influence
     var STRENGTH = 16; // px max nudge
     var mLast = 0;
